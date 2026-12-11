@@ -3,8 +3,8 @@ import { PagePlaceholder } from "../components/page-placeholder";
 export default function BooksPage() {
   return (
     <PagePlaceholder
-      title="Books"
-      description="Publications and printed work will be collected here."
+      title="Bücher"
+      description="Hier werden Bücher, Publikationen und gedruckte Arbeiten vorgestellt."
     />
   );
 }

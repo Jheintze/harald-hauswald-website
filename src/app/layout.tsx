@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Harald Hauswald — Photographer, Berlin",
+  title: "Harald Hauswald — Fotograf in Berlin",
   description:
-    "Photographs, publications and notes from the archive of Harald Hauswald, photographer in Berlin.",
+    "Fotografien, Publikationen und Einblicke in das Archiv von Harald Hauswald, Fotograf in Berlin.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

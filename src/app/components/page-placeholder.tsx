@@ -1,4 +1,3 @@
-import Link from "next/link";
 import styles from "../home.module.css";
 import { SiteHeader } from "./site-header";
 
@@ -17,10 +16,6 @@ export function PagePlaceholder({ title, description }: PagePlaceholderProps) {
           {title}
         </h1>
         <p className={styles.placeholderDescription}>{description}</p>
-        <Link className={styles.arrowLink} href="/">
-          <span>Back to homepage</span>
-          <span aria-hidden="true">↗</span>
-        </Link>
       </section>
     </main>
   );

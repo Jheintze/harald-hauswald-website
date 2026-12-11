@@ -7,24 +7,24 @@ import { SiteHeader } from "./components/site-header";
 const news = [
   {
     date: "18.09.2024",
-    title: "A city in quiet observation",
+      title: "Berlin im Blick",
     description:
-      "Selected photographs from Berlin, seen across four decades, come together in a new exhibition.",
-    category: "Exhibition",
+      "Ausgewählte Fotografien aus Berlin, gesehen über vier Jahrzehnte, kommen in einer Ausstellung zusammen.",
+    category: "Ausstellung",
   },
   {
     date: "06.06.2024",
-    title: "The streets remember",
+    title: "Die Straßen erzählen",
     description:
-      "An evening of conversation and images on the people and places that shape a city.",
-    category: "Talk",
+      "Ein Abend mit Bildern und Gesprächen über die Menschen und Orte, die eine Stadt prägen.",
+    category: "Gespräch",
   },
   {
     date: "21.03.2024",
-    title: "Hauswald in print",
+    title: "Hauswald im Buch",
     description:
-      "A selection of photographs and publications is now on view in the reading room.",
-    category: "Journal",
+      "Eine Auswahl an Fotografien und Publikationen ist im Lesesaal zu sehen.",
+    category: "Einblick",
   },
 ];
 
@@ -54,12 +54,12 @@ function NewsSection() {
     <section className={styles.newsSection} id="news" aria-labelledby="news-title">
       <div className={styles.sectionHeading}>
         <div>
-          <SectionEyebrow>Notes from the archive</SectionEyebrow>
+          <SectionEyebrow>Aus dem Archiv</SectionEyebrow>
           <h2 className={styles.sectionTitle} id="news-title">
-            News
+            Aktuelles
           </h2>
         </div>
-        <ArrowLink href="/news">All news</ArrowLink>
+        <ArrowLink href="/news">Alle Neuigkeiten</ArrowLink>
       </div>
       <div className={styles.newsList} id="news-list">
         {news.map((item, index) => (
@@ -87,22 +87,22 @@ function FeaturedBook() {
   return (
     <section className={styles.bookSection} id="books" aria-labelledby="book-section-title">
       <div className={styles.bookIntro}>
-        <SectionEyebrow>From the bookshelf</SectionEyebrow>
+        <SectionEyebrow>Aus dem Bücherregal</SectionEyebrow>
         <h2 className={styles.sectionTitle} id="book-section-title">
-          The photograph
+          Fotografie
           <br />
-          as a witness.
+          als Zeitzeugin.
         </h2>
         <p className={styles.bookNote}>
-          Images hold a place open for looking. A small selection of books, editions and printed work.
+          Bilder halten den Blick auf die Welt offen. Eine Auswahl an Büchern, Editionen und gedruckten Arbeiten.
         </p>
-        <ArrowLink href="/books">Explore books</ArrowLink>
+        <ArrowLink href="/books">Bücher entdecken</ArrowLink>
       </div>
       <figure className={styles.bookFigure}>
         <div className={styles.bookImageWrap}>
           <Image
             src="/placeholders/book.jpg"
-            alt="A black and white photograph of a vintage camera, used as a placeholder book cover"
+            alt="Schwarz-Weiß-Aufnahme einer Vintage-Kamera als Platzhalter für ein Buchcover"
             fill
             sizes="(max-width: 720px) 72vw, 310px"
             className={styles.bookImage}
@@ -110,14 +110,14 @@ function FeaturedBook() {
         </div>
         <figcaption className={styles.bookCaption}>
           <div>
-            <span className={styles.captionLabel}>Featured publication</span>
+            <span className={styles.captionLabel}>Ausgewählte Publikation</span>
             <h3 id="book-title">Berlin, gesehen</h3>
           </div>
-          <span className={styles.captionYear}>A photo book</span>
+          <span className={styles.captionYear}>Ein Fotoband</span>
         </figcaption>
       </figure>
       <div className={styles.bookAside} aria-hidden="true">
-        <span>Selected works</span>
+        <span>Ausgewählte Arbeiten</span>
         <span>01 / 03</span>
       </div>
     </section>
@@ -131,19 +131,19 @@ function Footer() {
         <Link className={styles.footerName} href="/">
           Harald Hauswald
         </Link>
-        <p>Photographer · Berlin</p>
-        <a className={styles.contactLink} href="mailto:kontakt@example.com">
-          Get in touch <span aria-hidden="true">↗</span>
-        </a>
+        <p>Fotograf · Berlin</p>
+        <Link className={styles.contactLink} href="/contact">
+          Kontakt aufnehmen <span aria-hidden="true">↗</span>
+        </Link>
       </div>
       <div className={styles.footerBottom}>
         <span>© Harald Hauswald {new Date().getFullYear()}</span>
         <div className={styles.legalLinks}>
-          <a href="#contact">Contact</a>
-          <a href="#imprint">Impressum</a>
-          <a href="#privacy">Privacy</a>
+          <Link href="/contact">Kontakt</Link>
+          <Link href="/impressum">Impressum</Link>
+          <Link href="/datenschutz">Datenschutz</Link>
         </div>
-        <span className={styles.footerCredit}>Berlin, Germany</span>
+        <span className={styles.footerCredit}>Berlin · Deutschland</span>
       </div>
     </footer>
   );
@@ -155,17 +155,17 @@ export default function Home() {
       <SiteHeader />
       <section className={styles.hero} id="works" aria-labelledby="hero-title">
         <div className={styles.heroCopy} id="about">
-          <SectionEyebrow>Photographer · Berlin</SectionEyebrow>
+          <SectionEyebrow>Fotograf · Berlin</SectionEyebrow>
           <h1 id="hero-title">
             Harald
             <br />
             Hauswald<span className={styles.titlePeriod}>.</span>
           </h1>
           <p className={styles.heroDescription}>
-            A life in pictures. Berlin, its people and the moments in between.
+            Ein Leben in Bildern. Berlin, seine Menschen und die Augenblicke dazwischen.
           </p>
-          <ArrowLink href="/works" className={styles.heroLink}>
-            Explore works
+          <ArrowLink href="/gallery" className={styles.heroLink}>
+            Galerie entdecken
           </ArrowLink>
           <span className={styles.heroIndex} aria-hidden="true">
             52°31′ N&nbsp;&nbsp; 13°24′ E
@@ -174,20 +174,20 @@ export default function Home() {
         <figure className={styles.heroFigure}>
           <Image
             src="/placeholders/hero.jpg"
-            alt="Looking up between two curved façades of a monumental building"
+            alt="Blick zwischen den geschwungenen Fassaden eines monumentalen Gebäudes nach oben"
             fill
             priority
             sizes="(max-width: 720px) 100vw, 62vw"
             className={styles.heroImage}
           />
           <figcaption className={styles.heroCaption}>
-            <span>Berlin, looking up</span>
-            <span>Photographic study&nbsp; / &nbsp;01</span>
+            <span>Berlin, Blick nach oben</span>
+            <span>Fotografische Studie&nbsp; / &nbsp;01</span>
           </figcaption>
         </figure>
         <div className={styles.heroRail} aria-hidden="true">
-          <span>Independent photographer</span>
-          <span>Berlin · Germany</span>
+          <span>Unabhängiger Fotograf</span>
+          <span>Berlin · Deutschland</span>
         </div>
       </section>
       <NewsSection />

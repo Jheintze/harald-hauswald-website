@@ -1,14 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import styles from "./home.module.css";
-
-const navigation = [
-  { label: "Works", href: "#works" },
-  { label: "News", href: "#news" },
-  { label: "Books", href: "#books" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+import { SiteHeader } from "./components/site-header";
 
 const news = [
   {
@@ -48,33 +42,10 @@ function ArrowLink({
   className?: string;
 }) {
   return (
-    <a className={`${styles.arrowLink} ${className ?? ""}`} href={href}>
+    <Link className={`${styles.arrowLink} ${className ?? ""}`} href={href}>
       <span>{children}</span>
       <span aria-hidden="true">↗</span>
-    </a>
-  );
-}
-
-function Header() {
-  return (
-    <header className={styles.header}>
-      <a className={styles.wordmark} href="#top" aria-label="Harald Hauswald — home">
-        <span>Harald</span>
-        <span>Hauswald</span>
-      </a>
-      <nav className={styles.navigation} aria-label="Main navigation">
-        {navigation.map((item) => (
-          <a key={item.label} href={item.href}>
-            {item.label}
-          </a>
-        ))}
-      </nav>
-      <div className={styles.language} aria-label="Language">
-        <span aria-current="page">DE</span>
-        <span className={styles.languageDivider}>/</span>
-        <span>EN</span>
-      </div>
-    </header>
+    </Link>
   );
 }
 
@@ -88,7 +59,7 @@ function NewsSection() {
             News
           </h2>
         </div>
-        <ArrowLink href="#news-list">All news</ArrowLink>
+        <ArrowLink href="/news">All news</ArrowLink>
       </div>
       <div className={styles.newsList} id="news-list">
         {news.map((item, index) => (
@@ -125,7 +96,7 @@ function FeaturedBook() {
         <p className={styles.bookNote}>
           Images hold a place open for looking. A small selection of books, editions and printed work.
         </p>
-        <ArrowLink href="#book-title">Explore books</ArrowLink>
+        <ArrowLink href="/books">Explore books</ArrowLink>
       </div>
       <figure className={styles.bookFigure}>
         <div className={styles.bookImageWrap}>
@@ -157,9 +128,9 @@ function Footer() {
   return (
     <footer className={styles.footer} id="contact">
       <div className={styles.footerTop}>
-        <a className={styles.footerName} href="#top">
+        <Link className={styles.footerName} href="/">
           Harald Hauswald
-        </a>
+        </Link>
         <p>Photographer · Berlin</p>
         <a className={styles.contactLink} href="mailto:kontakt@example.com">
           Get in touch <span aria-hidden="true">↗</span>
@@ -181,7 +152,7 @@ function Footer() {
 export default function Home() {
   return (
     <main className={styles.page} id="top">
-      <Header />
+      <SiteHeader />
       <section className={styles.hero} id="works" aria-labelledby="hero-title">
         <div className={styles.heroCopy} id="about">
           <SectionEyebrow>Photographer · Berlin</SectionEyebrow>
@@ -193,7 +164,7 @@ export default function Home() {
           <p className={styles.heroDescription}>
             A life in pictures. Berlin, its people and the moments in between.
           </p>
-          <ArrowLink href="#news" className={styles.heroLink}>
+          <ArrowLink href="/works" className={styles.heroLink}>
             Explore works
           </ArrowLink>
           <span className={styles.heroIndex} aria-hidden="true">

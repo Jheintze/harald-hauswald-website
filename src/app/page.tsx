@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SiteHeader } from "./components/site-header";
+
 
 const news = [
   {
@@ -212,7 +212,6 @@ function Footer() {
 export default function Home() {
   return (
     <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] max-[650px]:px-5" id="top">
-      <SiteHeader />
       <section
         className="relative grid min-h-[min(760px,calc(100svh-104px))] grid-cols-[minmax(0,0.84fr)_minmax(0,1.16fr)] items-stretch border-b border-[color:var(--border)] pt-[clamp(42px,6.4vw,100px)] pb-[74px] max-[900px]:min-h-[620px] max-[900px]:grid-cols-[0.88fr_1.12fr] max-[900px]:pt-[54px] max-[650px]:flex max-[650px]:flex-col max-[650px]:pt-[42px] max-[650px]:pb-14"
         id="works"

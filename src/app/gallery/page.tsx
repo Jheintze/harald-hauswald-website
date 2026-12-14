@@ -1,10 +1,5 @@
-import { PagePlaceholder } from "../components/page-placeholder";
+import { GalleryOverview } from "../components/gallery-overview";
 
 export default function GalleryPage() {
-  return (
-    <PagePlaceholder
-      title="Galerie"
-      description="Eine Auswahl fotografischer Arbeiten und fortlaufender Serien erscheint hier in Kürze."
-    />
-  );
+  return <GalleryOverview />;
 }

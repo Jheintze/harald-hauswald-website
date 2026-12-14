@@ -1,0 +1,282 @@
+"use client";
+
+import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { TouchEvent } from "react";
+import { ArrowLink } from "./arrow-link";
+import type { GalleryImage } from "../gallery/gallery-data";
+
+type GallerySlideshowProps = {
+  categoryTitle: string;
+  seriesTitle: string;
+  images: GalleryImage[];
+};
+
+function getCounter(index: number, total: number) {
+  return `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+}
+
+export function GallerySlideshow({ categoryTitle, seriesTitle, images }: GallerySlideshowProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const shouldReduceMotion = Boolean(useReducedMotion());
+  const touchStartX = useRef<number | null>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const count = images.length;
+  const previousIndex = (activeIndex - 1 + count) % count;
+  const nextIndex = (activeIndex + 1) % count;
+  const activeImage = images[activeIndex];
+  const transition = { duration: shouldReduceMotion ? 0 : 0.28, ease: "easeOut" as const };
+
+  const showPrevious = useCallback(() => {
+    setActiveIndex((index) => (index - 1 + count) % count);
+  }, [count]);
+
+  const showNext = useCallback(() => {
+    setActiveIndex((index) => (index + 1) % count);
+  }, [count]);
+
+  const openLightbox = (button: HTMLButtonElement) => {
+    openerRef.current = button;
+    setLightboxOpen(true);
+  };
+
+  const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    if (touchStartX.current === null) return;
+    const delta = touchStartX.current - (event.changedTouches[0]?.clientX ?? touchStartX.current);
+    touchStartX.current = null;
+    if (Math.abs(delta) < 48) return;
+    if (delta > 0) showNext();
+    else showPrevious();
+  };
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setLightboxOpen(false);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showPrevious();
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showNext();
+      } else if (event.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      openerRef.current?.focus();
+    };
+  }, [lightboxOpen, showNext, showPrevious]);
+
+  return (
+    <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] pt-8 pb-[clamp(64px,8vw,112px)] max-[650px]:px-5 max-[650px]:pt-5">
+      <div className="flex items-center justify-between gap-5 border-b border-[color:var(--border)] pb-5">
+        <div>
+          <p className="m-0 font-mono text-[9px] uppercase tracking-[0.07em] text-[color:var(--muted)]">
+            {categoryTitle}
+          </p>
+          <h1 className="mt-[9px] mb-0 text-[27px] font-[430] leading-[1.05] tracking-[-0.06em] max-[650px]:text-[24px]">
+            {seriesTitle}
+          </h1>
+        </div>
+        <ArrowLink href="/gallery" className="gap-3 text-[11px] max-[650px]:text-[10px]">
+          Zur Galerie
+        </ArrowLink>
+      </div>
+
+      <section
+        className="relative mx-auto mt-7 flex h-[min(68svh,680px)] min-h-[360px] w-full max-w-[1240px] touch-pan-y items-center justify-center overflow-hidden max-[650px]:mt-5 max-[650px]:h-[min(66svh,600px)] max-[650px]:min-h-[340px]"
+        aria-label={`Bilderserie ${seriesTitle}`}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={() => {
+          touchStartX.current = null;
+        }}
+      >
+        <button
+          className="absolute left-0 top-1/2 z-0 h-[76%] w-[30%] -translate-x-1/2 -translate-y-1/2 overflow-hidden bg-[var(--surface)] opacity-35 focus-visible:z-20 focus-visible:outline-1 focus-visible:outline-[color:var(--foreground)]"
+          onClick={showPrevious}
+          aria-label={`Vorheriges Bild: ${images[previousIndex].alt}`}
+        >
+          <Image
+            src={images[previousIndex].src}
+            alt=""
+            fill
+            sizes="(max-width: 650px) 24vw, 30vw"
+            className="object-contain"
+          />
+        </button>
+        <button
+          ref={openerRef}
+          className="relative z-10 h-[82%] w-[min(61.5%,460px)] overflow-hidden bg-[var(--surface)] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--foreground)] max-[650px]:h-[78%] max-[650px]:w-[min(82%,380px)]"
+          onClick={(event) => openLightbox(event.currentTarget)}
+          aria-label={`Bild groß anzeigen: ${activeImage.alt}`}
+          aria-haspopup="dialog"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              className="absolute inset-0 block"
+              key={activeImage.src}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={transition}
+            >
+              <Image
+                src={activeImage.src}
+                alt={activeImage.alt}
+                fill
+                priority
+                sizes="(max-width: 650px) 82vw, 460px"
+                className="object-contain"
+              />
+            </motion.span>
+          </AnimatePresence>
+        </button>
+        <button
+          className="absolute right-0 top-1/2 z-0 h-[76%] w-[30%] translate-x-1/2 -translate-y-1/2 overflow-hidden bg-[var(--surface)] opacity-35 focus-visible:z-20 focus-visible:outline-1 focus-visible:outline-[color:var(--foreground)]"
+          onClick={showNext}
+          aria-label={`Nächstes Bild: ${images[nextIndex].alt}`}
+        >
+          <Image
+            src={images[nextIndex].src}
+            alt=""
+            fill
+            sizes="(max-width: 650px) 24vw, 30vw"
+            className="object-contain"
+          />
+        </button>
+
+        <button
+          className="absolute left-2 top-1/2 z-20 grid size-10 -translate-y-1/2 place-items-center border border-white/20 bg-black/35 text-[20px] text-white/90 hover:bg-black/60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white max-[650px]:left-1 max-[650px]:size-9"
+          onClick={showPrevious}
+          aria-label="Vorheriges Bild"
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <button
+          className="absolute right-2 top-1/2 z-20 grid size-10 -translate-y-1/2 place-items-center border border-white/20 bg-black/35 text-[20px] text-white/90 hover:bg-black/60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white max-[650px]:right-1 max-[650px]:size-9"
+          onClick={showNext}
+          aria-label="Nächstes Bild"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <div className="mt-3 flex justify-center font-mono text-[10px] tracking-[0.04em] text-[color:var(--muted)]" aria-live="polite">
+        {getCounter(activeIndex, count)}
+      </div>
+
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            ref={dialogRef}
+            className="fixed inset-0 z-[100] bg-[#0a0a0a] text-[color:var(--foreground)]"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lightbox-title"
+            tabIndex={-1}
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setLightboxOpen(false);
+            }}
+          >
+            <h2 className="sr-only" id="lightbox-title">
+              {seriesTitle} — {activeImage.alt}
+            </h2>
+            <button
+              ref={closeButtonRef}
+              className="absolute top-5 right-6 z-20 grid size-11 place-items-center border border-white/20 bg-black/25 text-[25px] text-white/90 hover:bg-black/55 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white max-[650px]:top-3 max-[650px]:right-3"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Bildansicht schließen"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+
+            <div className="absolute inset-x-[72px] top-[58px] bottom-[70px] max-[650px]:inset-x-3 max-[650px]:top-[52px] max-[650px]:bottom-[76px]">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  className="absolute inset-0"
+                  key={`lightbox-${activeImage.src}`}
+                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.99 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.99 }}
+                  transition={transition}
+                >
+                  <Image
+                    src={activeImage.src}
+                    alt={activeImage.alt}
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <button
+              className="absolute top-1/2 left-5 z-20 grid size-11 -translate-y-1/2 place-items-center border border-white/20 bg-black/35 text-[21px] text-white/90 hover:bg-black/60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white max-[650px]:left-2 max-[650px]:size-9"
+              onClick={showPrevious}
+              aria-label="Vorheriges Bild"
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              className="absolute top-1/2 right-5 z-20 grid size-11 -translate-y-1/2 place-items-center border border-white/20 bg-black/35 text-[21px] text-white/90 hover:bg-black/60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white max-[650px]:right-2 max-[650px]:size-9"
+              onClick={showNext}
+              aria-label="Nächstes Bild"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <div className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-4 max-[650px]:inset-x-4 max-[650px]:bottom-4">
+              <span className="font-mono text-[10px] tracking-[0.04em] text-white/65" aria-live="polite">
+                {getCounter(activeIndex, count)}
+              </span>
+              <ArrowLink href="/contact" className="gap-2 border-white/25 pb-[5px] text-[11px] opacity-75 max-[650px]:text-[10px]">
+                Print anfragen
+              </ArrowLink>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </main>
+  );
+}

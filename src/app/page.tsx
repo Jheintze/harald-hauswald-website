@@ -193,7 +193,7 @@ export default function Home() {
           >
             Harald
             <br />
-            Hauswald<span className="text-[#92928e]">.</span>
+            Hauswald<span className="text-[#92928e]"></span>
           </h1>
           <p className="mt-[34px] mb-0 max-w-[280px] text-[14px] leading-[1.7] text-[#aaa9a6] max-[650px]:mt-[22px] max-[650px]:text-[13px]">
             Ein Leben in Bildern. Berlin, seine Menschen und die Augenblicke dazwischen.
@@ -204,12 +204,12 @@ export default function Home() {
           >
             Galerie entdecken
           </ArrowLink>
-          <span
+          {/* <span
             className="absolute bottom-1 left-0 font-mono text-[9px] tracking-[0.06em] text-[color:var(--muted)] max-[650px]:hidden"
             aria-hidden="true"
           >
             52°31′ N&nbsp;&nbsp; 13°24′ E
-          </span>
+          </span> */}
         </div>
         <figure className="relative min-h-[520px] min-w-0 self-stretch bg-[var(--surface)] max-[900px]:min-h-[475px] max-[650px]:aspect-[0.82] max-[650px]:min-h-0 max-[650px]:w-full">
           <Image

@@ -96,6 +96,10 @@ export const galleryCategories: GalleryCategory[] = [
       {
         slug: "landschaften",
         title: "Landschaften",
+        coverImage: {
+          src: "/placeholders/Natur1.jpg",
+          alt: "Bergkette über einem nebelverhangenen See",
+        },
         images: [
           {
             src: "/placeholders/Natur1.jpg",
@@ -120,6 +124,10 @@ export const galleryCategories: GalleryCategory[] = [
       {
         slug: "arbeiten",
         title: "Arbeiten",
+        coverImage: {
+          src: "/placeholders/Random1.jpg",
+          alt: "Laptop und aufgeschlagenes Notizbuch auf einem Holztisch",
+        },
         images: [
           {
             src: "/placeholders/Random1.jpg",

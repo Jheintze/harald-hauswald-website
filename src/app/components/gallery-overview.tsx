@@ -15,7 +15,8 @@ export function GalleryOverview() {
           Galerie
         </h1>
         <p className="mt-3 mb-0 max-w-[620px] text-[13px] leading-[1.65] text-[color:var(--muted)]">
-          Fotografische Arbeiten aus verschiedenen Jahren und Perspektiven. Eine Auswahl von Serien, Beobachtungen und Momentaufnahmen.
+          Fotografische Arbeiten aus verschiedenen Jahren und Perspektiven. Eine
+          Auswahl von Serien, Beobachtungen und Momentaufnahmen.
         </p>
       </header>
 
@@ -27,7 +28,10 @@ export function GalleryOverview() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.42, delay: shouldReduceMotion ? 0 : categoryIndex * 0.04 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.42,
+              delay: shouldReduceMotion ? 0 : categoryIndex * 0.04,
+            }}
           >
             <div className="mb-5 flex items-end justify-between border-b border-[color:var(--border)] pb-[14px]">
               <h2
@@ -57,8 +61,8 @@ export function GalleryOverview() {
                   >
                     <div className="relative aspect-[0.82] overflow-hidden bg-[var(--surface)]">
                       <Image
-                        src={series.images[0].src}
-                        alt={series.images[0].alt}
+                        src={series.coverImage.src}
+                        alt={series.coverImage.alt}
                         fill
                         sizes="(max-width: 650px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover grayscale transition-transform duration-500 group-hover:scale-[1.015] motion-reduce:transition-none"
@@ -68,7 +72,10 @@ export function GalleryOverview() {
                       <span className="text-[14px] font-[430] tracking-[-0.025em]">
                         {series.title}
                       </span>
-                      <span className="font-mono text-[10px] text-[color:var(--muted)]" aria-hidden="true">
+                      <span
+                        className="font-mono text-[10px] text-[color:var(--muted)]"
+                        aria-hidden="true"
+                      >
                         ↗
                       </span>
                     </div>

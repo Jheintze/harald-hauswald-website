@@ -6,6 +6,7 @@ export type GalleryImage = {
 export type GallerySeries = {
   slug: string;
   title: string;
+  coverImage: GalleryImage;
   images: GalleryImage[];
 };
 
@@ -23,6 +24,10 @@ export const galleryCategories: GalleryCategory[] = [
       {
         slug: "berlin",
         title: "Berlin",
+        coverImage: {
+          src: "/placeholders/City1.jpg",
+          alt: "Belebte Straße bei Nacht mit hell erleuchteten Reklametafeln",
+        },
         images: [
           {
             src: "/placeholders/City1.jpg",
@@ -38,6 +43,50 @@ export const galleryCategories: GalleryCategory[] = [
           },
         ],
       },
+      {
+  slug: "berlin-zwei",
+  title: "Berlin II",
+  coverImage: {
+    src: "/placeholders/City2.jpg",
+    alt: "Blick über eine dicht bebaute Stadt bis zur Küste",
+  },
+  images: [
+    {
+      src: "/placeholders/City1.jpg",
+      alt: "Belebte Straße bei Nacht mit hell erleuchteten Reklametafeln",
+    },
+    {
+      src: "/placeholders/City2.jpg",
+      alt: "Blick über eine dicht bebaute Stadt bis zur Küste",
+    },
+    {
+      src: "/placeholders/City3.jpg",
+      alt: "Schmale Gasse zwischen hohen Backsteinhäusern",
+    },
+  ],
+},
+{
+  slug: "berlin-drei",
+  title: "Berlin III",
+  coverImage: {
+    src: "/placeholders/City3.jpg",
+    alt: "Schmale Gasse zwischen hohen Backsteinhäusern",
+  },
+  images: [
+    {
+      src: "/placeholders/City1.jpg",
+      alt: "Belebte Straße bei Nacht mit hell erleuchteten Reklametafeln",
+    },
+    {
+      src: "/placeholders/City2.jpg",
+      alt: "Blick über eine dicht bebaute Stadt bis zur Küste",
+    },
+    {
+      src: "/placeholders/City3.jpg",
+      alt: "Schmale Gasse zwischen hohen Backsteinhäusern",
+    },
+  ],
+},
     ],
   },
   {

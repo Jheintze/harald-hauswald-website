@@ -146,25 +146,16 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
           aria-label={`Bild groß anzeigen: ${activeImage.alt}`}
           aria-haspopup="dialog"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              className="absolute inset-0 block"
-              key={activeImage.src}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={transition}
-            >
-              <Image
-                src={activeImage.src}
-                alt={activeImage.alt}
-                fill
-                priority
-                sizes="(max-width: 650px) 82vw, 460px"
-                className="object-contain"
-              />
-            </motion.span>
-          </AnimatePresence>
+          <span className="absolute inset-0 block">
+            <Image
+              src={activeImage.src}
+              alt={activeImage.alt}
+              fill
+              priority
+              sizes="(max-width: 650px) 82vw, 460px"
+              className="object-contain"
+            />
+          </span>
         </button>
         <button
           className="absolute right-0 top-1/2 z-0 h-[76%] w-[30%] translate-x-1/2 -translate-y-1/2 overflow-hidden bg-[var(--surface)] opacity-35 focus-visible:z-20 focus-visible:outline-1 focus-visible:outline-[color:var(--foreground)]"
@@ -230,7 +221,7 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
             </button>
 
             <div className="absolute inset-x-[72px] top-[58px] bottom-[70px] max-[650px]:inset-x-3 max-[650px]:top-[52px] max-[650px]:bottom-[76px]">
-              <AnimatePresence mode="wait" initial={false}>
+              <AnimatePresence mode="sync" initial={false}>
                 <motion.div
                   className="absolute inset-0"
                   key={`lightbox-${activeImage.src}`}

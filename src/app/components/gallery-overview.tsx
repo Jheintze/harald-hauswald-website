@@ -14,6 +14,9 @@ export function GalleryOverview() {
         <h1 className="m-0 text-[30px] font-[430] leading-[1.05] tracking-[-0.065em] max-[650px]:text-[28px]">
           Galerie
         </h1>
+        <p className="mt-3 mb-0 max-w-[620px] text-[13px] leading-[1.65] text-[color:var(--muted)]">
+          Fotografische Arbeiten aus verschiedenen Jahren und Perspektiven. Eine Auswahl von Serien, Beobachtungen und Momentaufnahmen.
+        </p>
       </header>
 
       <div className="space-y-[clamp(42px,6vw,76px)]">

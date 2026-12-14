@@ -141,7 +141,7 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
         </button>
         <button
           ref={openerRef}
-          className="relative z-10 h-[82%] w-[min(61.5%,460px)] overflow-hidden bg-[var(--surface)] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--foreground)] max-[650px]:h-[78%] max-[650px]:w-[min(82%,380px)]"
+          className="relative z-10 h-[82%] w-[min(61.5%,460px)] cursor-zoom-in overflow-hidden bg-[var(--surface)] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--foreground)] max-[650px]:h-[78%] max-[650px]:w-[min(82%,380px)]"
           onClick={(event) => openLightbox(event.currentTarget)}
           aria-label={`Bild groß anzeigen: ${activeImage.alt}`}
           aria-haspopup="dialog"

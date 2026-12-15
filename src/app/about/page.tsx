@@ -2,15 +2,141 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 const biography = [
-  { text: "Platzhalter: Herkunft und frühe Jahre.", year: "19XX" },
-  { text: "Platzhalter: Kindheit, Umfeld und erste Eindrücke.", year: "19XX" },
-  { text: "Platzhalter: Ausbildung und frühe Interessen.", year: "19XX" },
-  { text: "Platzhalter: Beginn der fotografischen Arbeit.", year: "19XX" },
-  { text: "Platzhalter: Prägende Orte und Begegnungen.", year: "19XX" },
-  { text: "Platzhalter: Entwicklung eigener Bildserien.", year: "19XX" },
-  { text: "Platzhalter: Ausstellungen und Publikationen.", year: "20XX" },
-  { text: "Platzhalter: Arbeit mit dem fotografischen Archiv.", year: "20XX" },
-  { text: "Platzhalter: Aktuelle Projekte und Perspektiven.", year: "20XX" },
+  {
+    title: "Aufarbeitung Archiv",
+    text: "Abschluss der Sichtung von 7500 Filmen und Anfertigung von 6000 Feinscans",
+    year: "2021",
+  },
+  {
+    title: "Plakatausstellung „Voll der Osten“",
+    text: "Zeitzeugenreisen",
+    year: "2018",
+  },
+  {
+    title: "Aufarbeitung Archiv",
+    text: "Beginn der Aufarbeitung des Archivs, ca. 230.000 Einzelbilder",
+    year: "2018",
+  },
+  {
+    title: "Verschiedene Anfragen",
+    text: "Buchpremieren, Ausstellungen, Zeitzeuge bei verschiedenen Veranstaltungen",
+    year: "Seit 2014",
+  },
+  {
+    title: "Lehrtätigkeit",
+    text: "An der Kunsthochschule Weißensee",
+    year: "2012–2013",
+  },
+  {
+    title: "Reportagereise",
+    text: "Nach China",
+    year: "2007–2008",
+  },
+  {
+    title: "Ausschreibung der Bundeszentrale für Politische Bildung",
+    text: "Projekt: Porträt ausgewählter neuer EU-Beitrittsländer, 5-monatige Reportagereise",
+    year: "2004",
+  },
+  {
+    title: "Reportagereise",
+    text: "Nach England",
+    year: "1994",
+  },
+  {
+    title: "Reportagereisen",
+    text: "Nach Marokko, Ägypten, Kenia, Dominikanische Republik, Sibirien",
+    year: "1991",
+  },
+  {
+    title: "Gründungsmitglied",
+    text: "OSTKREUZ Agentur der Fotografen",
+    year: "1990",
+  },
+  {
+    title: "Reportagereisen",
+    text: "Nach Frankreich, Italien, Schweiz, England",
+    year: "1990",
+  },
+  {
+    title: "Reportagereise",
+    text: "In die Türkei",
+    year: "1989",
+  },
+  {
+    title: "Aufnahme in den „Verband Bildender Künstler der DDR“",
+    text: "Beginn der freiberuflichen Tätigkeit",
+    year: "1989",
+  },
+  {
+    title: "Reise nach Süddeutschland und West-Berlin",
+    text: "",
+    year: "1988",
+  },
+  {
+    title: "Fotograf in der Stephanus-Stiftung",
+    text: "",
+    year: "1981–1989",
+  },
+  {
+    title: "Veröffentlichungen",
+    text: "In zahlreichen Magazinen der BRD und DDR",
+    year: "1981–1989",
+  },
+  {
+    title: "Verschiedene Berufe",
+    text: "Telegrammbote, Heizer, Restaurator, Laborant am Deutschen Theater, Laborant bei VEB Dienstleistung Pankow",
+    year: "1978–1981",
+  },
+  {
+    title: "Umzug nach Ost-Berlin",
+    text: "",
+    year: "1978",
+  },
+  {
+    title: "Arbeit als Rocktechniker",
+    text: "In Dresden",
+    year: "1977",
+  },
+  {
+    title: "Gesellenprüfung als Fotograf",
+    text: "",
+    year: "1976",
+  },
+  {
+    title: "Ungelernter Fotograf",
+    text: "An der TU Dresden",
+    year: "1974",
+  },
+  {
+    title: "Armeedienst",
+    text: "In Halle",
+    year: "1973–1974",
+  },
+  {
+    title: "Arbeit als Rocktechniker",
+    text: "In Leipzig",
+    year: "1972–1973",
+  },
+  {
+    title: "Verschiedene Arbeiten",
+    text: "Industrieanstreicher, Aufzugmonteur, Gerüstbauer",
+    year: "1971–1972",
+  },
+  {
+    title: "Abbruch der Ausbildung",
+    text: "",
+    year: "1971",
+  },
+  {
+    title: "Beginn einer Fotografenlehre",
+    text: "",
+    year: "1970",
+  },
+  {
+    title: "In Radebeul/Dresden geboren",
+    text: "",
+    year: "1954",
+  },
 ];
 
 const awards = [
@@ -109,13 +235,22 @@ export default function AboutPage() {
           <ol className="m-0 list-none border-b border-[color:var(--border)] p-0">
             {biography.map((entry, index) => (
               <li
-                className="grid grid-cols-[minmax(0,1fr)_52px] items-baseline gap-5 border-b border-[color:var(--border)] py-[15px] last:border-b-0 max-[650px]:gap-4 max-[650px]:py-[14px]"
+                className="grid grid-cols-[minmax(0,1fr)_max-content] items-start gap-5 border-b border-[color:var(--border)] py-[15px] last:border-b-0 max-[650px]:gap-4 max-[650px]:py-[14px]"
                 key={`${entry.year}-${index}`}
               >
-                <span className="text-[13px] leading-[1.55] text-[color:var(--foreground)]">
-                  {entry.text}
-                </span>
-                <span className="justify-self-end font-mono text-[10px] tracking-[0.035em] text-[color:var(--muted)]">
+                <div className="min-w-0">
+                  <h3 className="m-0 text-[14px] font-[430] leading-[1.4] tracking-[-0.02em] text-[color:var(--foreground)]">
+                    {entry.title}
+                  </h3>
+
+                  {entry.text && (
+                    <p className="mt-2 mb-0 text-[13px] leading-[1.55] text-[#aaa9a6]">
+                      {entry.text}
+                    </p>
+                  )}
+                </div>
+
+                <span className="justify-self-end whitespace-nowrap pt-1 font-mono text-[10px] tracking-[0.035em] text-[color:var(--muted)]">
                   {entry.year}
                 </span>
               </li>

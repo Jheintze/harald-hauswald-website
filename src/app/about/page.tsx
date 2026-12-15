@@ -1,10 +1,177 @@
-import { PagePlaceholder } from "../components/page-placeholder";
+import Image from "next/image";
+import type { ReactNode } from "react";
+
+const biography = [
+  { text: "Platzhalter: Herkunft und frühe Jahre.", year: "19XX" },
+  { text: "Platzhalter: Kindheit, Umfeld und erste Eindrücke.", year: "19XX" },
+  { text: "Platzhalter: Ausbildung und frühe Interessen.", year: "19XX" },
+  { text: "Platzhalter: Beginn der fotografischen Arbeit.", year: "19XX" },
+  { text: "Platzhalter: Prägende Orte und Begegnungen.", year: "19XX" },
+  { text: "Platzhalter: Entwicklung eigener Bildserien.", year: "19XX" },
+  { text: "Platzhalter: Ausstellungen und Publikationen.", year: "20XX" },
+  { text: "Platzhalter: Arbeit mit dem fotografischen Archiv.", year: "20XX" },
+  { text: "Platzhalter: Aktuelle Projekte und Perspektiven.", year: "20XX" },
+];
+
+const awards = [
+  { name: "Platzhalter-Auszeichnung I", year: "20XX" },
+  { name: "Platzhalter-Auszeichnung II", year: "20XX" },
+  { name: "Platzhalter-Auszeichnung III", year: "20XX" },
+  { name: "Platzhalter-Auszeichnung IV", year: "20XX" },
+  { name: "Platzhalter-Auszeichnung V", year: "20XX" },
+];
+
+const collections = [
+  "Platzhalter-Sammlung 01",
+  "Platzhalter-Sammlung 02",
+  "Platzhalter-Sammlung 03",
+  "Platzhalter-Sammlung 04",
+  "Platzhalter-Sammlung 05",
+  "Platzhalter-Sammlung 06",
+  "Platzhalter-Sammlung 07",
+];
+
+function SectionEyebrow({ children }: { children: ReactNode }) {
+  return (
+    <p className="m-0 font-mono text-[10px] leading-[1.5] tracking-[0.075em] text-[color:var(--muted)] uppercase">
+      {children}
+    </p>
+  );
+}
 
 export default function AboutPage() {
   return (
-    <PagePlaceholder
-      title="Über Harald Hauswald"
-      description="Einblicke in Harald Hauswalds Leben und fotografisches Werk folgen hier in Kürze."
-    />
+    <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] pt-[clamp(42px,6vw,78px)] pb-[clamp(82px,10vw,132px)] max-[650px]:px-5 max-[650px]:pt-10">
+      <h1 className="m-0 text-[30px] font-[430] leading-[1.05] tracking-[-0.065em] max-[650px]:text-[28px]">
+        Über Harald Hauswald
+      </h1>
+
+      <section
+        className="mt-[clamp(30px,4vw,52px)] grid grid-cols-[minmax(220px,0.72fr)_minmax(0,1.28fr)] items-start gap-[clamp(36px,7vw,104px)] max-[760px]:grid-cols-1 max-[760px]:gap-8"
+        aria-label="Einführung"
+      >
+        <figure className="m-0 w-full max-w-[340px] max-[760px]:max-w-[min(100%,340px)]">
+          <div className="relative aspect-[0.72] w-full bg-[var(--surface)]">
+            <Image
+              src="/hauswald.jpg"
+              alt="Porträt von Harald Hauswald"
+              fill
+              sizes="(max-width: 760px) 80vw, 340px"
+              className="object-cover grayscale"
+            />
+          </div>
+        </figure>
+        <div className="max-w-[650px] pt-1">
+          <SectionEyebrow>Fotograf · Berlin</SectionEyebrow>
+
+          <h2 className="mt-6 mb-0 ml-[-0.04em] text-[clamp(38px,4.2vw,58px)] leading-[0.95] font-[430] tracking-[-0.085em] max-[650px]:text-[clamp(36px,10vw,48px)]">
+            Harald Hauswald
+          </h2>
+
+          <div className="mt-7 max-w-[560px] space-y-5 text-[14px] leading-[1.75] text-[#aaa9a6] max-[650px]:mt-6 max-[650px]:text-[13px]">
+            <p className="m-0">
+              Harald Hauswald wurde 1954 in der sächsischen Provinz in Radebeul,
+              bei Dresden geboren.
+            </p>
+
+            <p className="m-0">
+              Nach einer Lehre als Fotograf und verschiedenen Jobs zog er 1978
+              nach Ostberlin. Das soziale Interesse machte ihn zusammen mit
+              seiner künstlerischen Ambition innerhalb kürzester Zeit zu einem
+              bedeutenden Fotografen des Ostens. Als einer der wenigen
+              DDR-Fotografen veröffentlichte er anfangs anonym und ab Mitte der
+              80er Jahre unter seinem richtigen Namen Fotoreportagen in
+              westlichen Magazinen wie GEO, dem Zeitmagazin oder der Taz. 1989
+              wurde Harald Hauswald in den Verband Bildender Künstler der DDR
+              (VBK) aufgenommen. Ab 1990 gründete er mit sechs weiteren
+              DDR-Fotografen die Agentur OSTKREUZ.
+            </p>
+
+            <p className="m-0">
+              Mittlerweile ist Harald Hauswald Träger des Bundesverdienstkreuzes
+              und des Bügerpreises der deutschen Einheit. Außerdem wurde er mit
+              mehr als 350 Einzelausstellungen in ganz Deutschland, den USA,
+              Frankreich, Italien und den Niederlanden, sowie
+              unterschiedlichsten Publikationen zum Thema Ost-Berlin, zu einem
+              angesehenen deutschen Fotografen. Seine Bilder aus der Zeit vor
+              der Wende haben das Bild der DDR und die Erinnerungen an Ostberlin
+              deutlich mitgeprägt. Seine letzte große Einzelausstellung fand bei
+              C/O-Berlin 2020/2022 mit knapp 75.000 Besuchern statt.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-[clamp(76px,10vw,140px)] grid grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] items-start gap-[clamp(42px,8vw,120px)] max-[850px]:grid-cols-1 max-[850px]:gap-[58px]">
+        <section aria-labelledby="biografie-title">
+          <h2
+            className="m-0 border-b border-[color:var(--border)] pb-[17px] text-[22px] font-[430] leading-[1.1] tracking-[-0.045em]"
+            id="biografie-title"
+          >
+            Biografie
+          </h2>
+          <ol className="m-0 list-none border-b border-[color:var(--border)] p-0">
+            {biography.map((entry, index) => (
+              <li
+                className="grid grid-cols-[minmax(0,1fr)_52px] items-baseline gap-5 border-b border-[color:var(--border)] py-[15px] last:border-b-0 max-[650px]:gap-4 max-[650px]:py-[14px]"
+                key={`${entry.year}-${index}`}
+              >
+                <span className="text-[13px] leading-[1.55] text-[color:var(--foreground)]">
+                  {entry.text}
+                </span>
+                <span className="justify-self-end font-mono text-[10px] tracking-[0.035em] text-[color:var(--muted)]">
+                  {entry.year}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div className="space-y-[clamp(48px,6vw,78px)]">
+          <section aria-labelledby="auszeichnungen-title">
+            <h2
+              className="m-0 border-b border-[color:var(--border)] pb-[17px] text-[22px] font-[430] leading-[1.1] tracking-[-0.045em]"
+              id="auszeichnungen-title"
+            >
+              Auszeichnungen
+            </h2>
+            <ul className="m-0 list-none border-b border-[color:var(--border)] p-0">
+              {awards.map((award) => (
+                <li
+                  className="grid grid-cols-[minmax(0,1fr)_52px] items-baseline gap-4 border-b border-[color:var(--border)] py-[15px] last:border-b-0"
+                  key={award.name}
+                >
+                  <span className="text-[13px] leading-[1.55] text-[color:var(--foreground)]">
+                    {award.name}
+                  </span>
+                  <span className="justify-self-end font-mono text-[10px] tracking-[0.035em] text-[color:var(--muted)]">
+                    {award.year}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="sammlungen-title">
+            <h2
+              className="m-0 border-b border-[color:var(--border)] pb-[17px] text-[22px] font-[430] leading-[1.1] tracking-[-0.045em]"
+              id="sammlungen-title"
+            >
+              Sammlungen
+            </h2>
+            <ul className="m-0 list-none border-b border-[color:var(--border)] p-0">
+              {collections.map((collection) => (
+                <li
+                  className="border-b border-[color:var(--border)] py-[13px] text-[13px] leading-[1.55] text-[color:var(--foreground)] last:border-b-0"
+                  key={collection}
+                >
+                  {collection}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
   );
 }

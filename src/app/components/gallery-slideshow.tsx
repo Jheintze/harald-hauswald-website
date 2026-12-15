@@ -66,6 +66,14 @@ export function GallerySlideshow({
     openerRef.current = button;
     setLightboxArrowsVisible(true);
     setLightboxOpen(true);
+
+    if (lightboxArrowsTimeout.current) {
+      clearTimeout(lightboxArrowsTimeout.current);
+    }
+
+    lightboxArrowsTimeout.current = setTimeout(() => {
+      setLightboxArrowsVisible(false);
+    }, 3000);
   };
 
   const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
@@ -293,7 +301,7 @@ export function GallerySlideshow({
             </div>
 
             <button
-              className={`absolute top-1/2 left-5 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/40 text-2xl text-white transition-opacity duration-300 max-[650px]:left-2 max-[650px]:size-9 ${
+              className={`absolute top-1/2 left-5 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-none border border-white/15 bg-black/40 text-2xl text-white transition-opacity duration-300 max-[650px]:left-2 max-[650px]:size-9 ${
                 lightboxArrowsVisible
                   ? "max-[650px]:opacity-100"
                   : "max-[650px]:pointer-events-none max-[650px]:opacity-0"
@@ -307,7 +315,7 @@ export function GallerySlideshow({
               ←
             </button>
             <button
-              className={`absolute top-1/2 right-5 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/40 text-2xl text-white transition-opacity duration-300 max-[650px]:right-2 max-[650px]:size-9 ${
+              className={`absolute top-1/2 right-5 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-none border border-white/15 bg-black/40 text-2xl text-white transition-opacity duration-300 max-[650px]:right-2 max-[650px]:size-9 ${
                 lightboxArrowsVisible
                   ? "max-[650px]:opacity-100"
                   : "max-[650px]:pointer-events-none max-[650px]:opacity-0"

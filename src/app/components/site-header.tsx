@@ -11,7 +11,7 @@ const navigation = [
 export function SiteHeader() {
   return (
     <header className="grid min-h-[104px] grid-cols-[1fr_auto_1fr] items-center gap-8 border-b border-[color:var(--border)] max-[900px]:grid-cols-[0.8fr_1.6fr_auto] max-[900px]:gap-5 max-[650px]:min-h-[88px] max-[650px]:grid-cols-[1fr_auto] max-[650px]:gap-4 max-[650px]:pt-[19px] max-[650px]:pb-[15px]">
-      <Link className="flex w-fit flex-col text-[13px] leading-[1.08] font-semibold tracking-[-0.035em] text-[color:var(--foreground)] max-[650px]:text-[12px]" href="/" aria-label="Harald Hauswald — Startseite">
+      <Link className="flex w-fit flex-col text-[17px] leading-[1.08] font-semibold tracking-[-0.035em] text-[color:var(--foreground)] max-[650px]:text-[15px]" href="/" aria-label="Harald Hauswald — Startseite">
         <span>Harald</span>
         <span>Hauswald</span>
       </Link>

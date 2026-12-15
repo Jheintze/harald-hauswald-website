@@ -151,7 +151,6 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
               src={activeImage.src}
               alt={activeImage.alt}
               fill
-              priority
               sizes="(max-width: 650px) 82vw, 460px"
               className="object-contain"
             />
@@ -221,7 +220,7 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
             </button>
 
             <div className="absolute inset-x-[72px] top-[58px] bottom-[70px] max-[650px]:inset-x-3 max-[650px]:top-[52px] max-[650px]:bottom-[76px]">
-              <AnimatePresence mode="sync" initial={false}>
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   className="absolute inset-0"
                   key={`lightbox-${activeImage.src}`}

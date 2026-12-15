@@ -167,8 +167,8 @@ function FeaturedBook() {
         className="flex flex-col items-end justify-between self-stretch py-[3px] font-mono text-[9px] tracking-[0.04em] text-[color:var(--muted)] [writing-mode:vertical-rl] max-[900px]:hidden"
         aria-hidden="true"
       >
-        <span>Ausgewählte Arbeiten</span>
-        <span>01 / 03</span>
+        {/* <span>Ausgewählte Arbeiten</span>
+        <span>01 / 03</span> */}
       </div>
     </section>
   );

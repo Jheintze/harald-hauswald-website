@@ -1,4 +1,40 @@
+"use client";
+import { useState } from "react";
+
 export default function ContactPage() {
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("sending");
+
+    const formData = new FormData(event.currentTarget);
+    formData.append(
+      "access_key",
+      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY!,
+    );
+    formData.append("subject", "Neue Kontaktanfrage – Harald Hauswald");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setStatus("success");
+        event.currentTarget.reset();
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  }
   return (
     <main className="mx-auto w-full max-w-[1440px] px-[clamp(24px,6vw,96px)] pb-[120px] pt-[clamp(100px,13vw,170px)]">
       <div className="max-w-[720px]">
@@ -25,7 +61,7 @@ export default function ContactPage() {
             Nachricht
           </h2>
 
-          <form className="flex flex-col gap-7">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-7">
             <div>
               <label
                 htmlFor="name"
@@ -76,14 +112,26 @@ export default function ContactPage() {
 
             <div className="pt-2">
               <button
-                type="button"
+                type="submit"
                 className="border border-[color:var(--border)] px-7 py-3 text-[11px] tracking-[0.06em] text-[color:var(--foreground)] transition-colors hover:border-[color:var(--foreground)]"
               >
-                Nachricht senden
+                {status === "sending" ? "Wird gesendet..." : "Nachricht senden"}
                 <span className="ml-5">↗</span>
               </button>
             </div>
           </form>
+          {status === "success" && (
+            <p className="mt-5 text-[13px] text-[color:var(--foreground)]">
+              Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.
+            </p>
+          )}
+
+          {status === "error" && (
+            <p className="mt-5 text-[13px] text-red-400">
+              Ihre Nachricht konnte leider nicht gesendet werden. Bitte
+              versuchen Sie es erneut.
+            </p>
+          )}
         </section>
 
         <aside className="max-[800px]:border-t max-[800px]:border-[color:var(--border)] max-[800px]:pt-10">

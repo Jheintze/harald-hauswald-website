@@ -42,39 +42,36 @@ function SectionEyebrow({ children }: { children: ReactNode }) {
 export default function AboutPage() {
   return (
     <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] pt-[clamp(42px,6vw,78px)] pb-[clamp(82px,10vw,132px)] max-[650px]:px-5 max-[650px]:pt-10">
-      <h1 className="m-0 text-[30px] font-[430] leading-[1.05] tracking-[-0.065em] max-[650px]:text-[28px]">
-        Über Harald Hauswald
-      </h1>
-
       <section
-        className="mt-[clamp(30px,4vw,52px)] grid grid-cols-[minmax(220px,0.72fr)_minmax(0,1.28fr)] items-start gap-[clamp(36px,7vw,104px)] max-[760px]:grid-cols-1 max-[760px]:gap-8"
+        className="mt-[clamp(20px,3vw,40px)] grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-[clamp(40px,5vw,76px)] max-[760px]:grid-cols-1 max-[760px]:gap-8"
         aria-label="Einführung"
       >
-        <figure className="m-0 w-full max-w-[340px] max-[760px]:max-w-[min(100%,340px)]">
-          <div className="relative aspect-[0.72] w-full bg-[var(--surface)]">
+        <figure className="m-0 w-full max-w-[420px] max-[760px]:max-w-[min(100%,420px)]">
+          <div className="relative aspect-[0.78] w-full bg-[var(--surface)]">
             <Image
               src="/hauswald.jpg"
               alt="Porträt von Harald Hauswald"
               fill
-              sizes="(max-width: 760px) 80vw, 340px"
+              sizes="(max-width: 760px) 90vw, 420px"
               className="object-cover grayscale"
             />
           </div>
         </figure>
-        <div className="max-w-[650px] pt-1">
+
+        <div className="max-w-[680px] pt-1">
           <SectionEyebrow>Fotograf · Berlin</SectionEyebrow>
 
-          <h2 className="mt-6 mb-0 ml-[-0.04em] text-[clamp(38px,4.2vw,58px)] leading-[0.95] font-[430] tracking-[-0.085em] max-[650px]:text-[clamp(36px,10vw,48px)]">
+          <h1 className="mt-5 mb-0 ml-[-0.055em] text-[clamp(40px,4vw,54px)] leading-[0.98] font-[430] tracking-[-0.085em] max-[650px]:text-[42px]">
             Harald Hauswald
-          </h2>
+          </h1>
 
-          <div className="mt-7 max-w-[560px] space-y-5 text-[14px] leading-[1.75] text-[#aaa9a6] max-[650px]:mt-6 max-[650px]:text-[13px]">
-            <p className="m-0">
+          <div className="mt-8 max-w-[620px] text-[15px] leading-[1.8] text-[#aaa9a6] max-[650px]:mt-6 max-[650px]:text-[14px]">
+            <p className="m-0 mb-6">
               Harald Hauswald wurde 1954 in der sächsischen Provinz in Radebeul,
               bei Dresden geboren.
             </p>
 
-            <p className="m-0">
+            <p className="m-0 mb-6">
               Nach einer Lehre als Fotograf und verschiedenen Jobs zog er 1978
               nach Ostberlin. Das soziale Interesse machte ihn zusammen mit
               seiner künstlerischen Ambition innerhalb kürzester Zeit zu einem
@@ -89,14 +86,13 @@ export default function AboutPage() {
 
             <p className="m-0">
               Mittlerweile ist Harald Hauswald Träger des Bundesverdienstkreuzes
-              und des Bügerpreises der deutschen Einheit. Außerdem wurde er mit
-              mehr als 350 Einzelausstellungen in ganz Deutschland, den USA,
-              Frankreich, Italien und den Niederlanden, sowie
-              unterschiedlichsten Publikationen zum Thema Ost-Berlin, zu einem
-              angesehenen deutschen Fotografen. Seine Bilder aus der Zeit vor
-              der Wende haben das Bild der DDR und die Erinnerungen an Ostberlin
-              deutlich mitgeprägt. Seine letzte große Einzelausstellung fand bei
-              C/O-Berlin 2020/2022 mit knapp 75.000 Besuchern statt.
+              und des Bürgerpreises der deutschen Einheit. Mit mehr als 350
+              Einzelausstellungen und zahlreichen Publikationen zum Thema
+              Ost-Berlin ist er zu einem angesehenen deutschen Fotografen
+              geworden. Seine Bilder aus der Zeit vor der Wende haben das Bild
+              der DDR und die Erinnerungen an Ostberlin deutlich mitgeprägt.
+              Seine große Einzelausstellung bei C/O Berlin 2020–2022 hatte knapp
+              75.000 Besucher.
             </p>
           </div>
         </div>

@@ -17,7 +17,11 @@ function getCounter(index: number, total: number) {
   return `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
 }
 
-export function GallerySlideshow({ categoryTitle, seriesTitle, images }: GallerySlideshowProps) {
+export function GallerySlideshow({
+  categoryTitle,
+  seriesTitle,
+  images,
+}: GallerySlideshowProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const shouldReduceMotion = Boolean(useReducedMotion());
@@ -29,7 +33,14 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
   const previousIndex = (activeIndex - 1 + count) % count;
   const nextIndex = (activeIndex + 1) % count;
   const activeImage = images[activeIndex];
-  const transition = { duration: shouldReduceMotion ? 0 : 0.28, ease: "easeOut" as const };
+  const transition = {
+    duration: shouldReduceMotion ? 0 : 0.28,
+    ease: "easeOut" as const,
+  };
+  const [lightboxArrowsVisible, setLightboxArrowsVisible] = useState(true);
+  const lightboxArrowsTimeout = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
 
   const showPrevious = useCallback(() => {
     setActiveIndex((index) => (index - 1 + count) % count);
@@ -39,8 +50,21 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
     setActiveIndex((index) => (index + 1) % count);
   }, [count]);
 
+  const revealLightboxArrows = useCallback(() => {
+    setLightboxArrowsVisible(true);
+
+    if (lightboxArrowsTimeout.current) {
+      clearTimeout(lightboxArrowsTimeout.current);
+    }
+
+    lightboxArrowsTimeout.current = setTimeout(() => {
+      setLightboxArrowsVisible(false);
+    }, 3000);
+  }, []);
+
   const openLightbox = (button: HTMLButtonElement) => {
     openerRef.current = button;
+    setLightboxArrowsVisible(true);
     setLightboxOpen(true);
   };
 
@@ -50,7 +74,9 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
 
   const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
     if (touchStartX.current === null) return;
-    const delta = touchStartX.current - (event.changedTouches[0]?.clientX ?? touchStartX.current);
+    const delta =
+      touchStartX.current -
+      (event.changedTouches[0]?.clientX ?? touchStartX.current);
     touchStartX.current = null;
     if (Math.abs(delta) < 48) return;
     if (delta > 0) showNext();
@@ -65,6 +91,7 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      revealLightboxArrows();
       if (event.key === "Escape") {
         event.preventDefault();
         setLightboxOpen(false);
@@ -98,8 +125,12 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
       openerRef.current?.focus();
+
+      if (lightboxArrowsTimeout.current) {
+        clearTimeout(lightboxArrowsTimeout.current);
+      }
     };
-  }, [lightboxOpen, showNext, showPrevious]);
+  }, [lightboxOpen, showNext, showPrevious, revealLightboxArrows]);
 
   return (
     <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] pt-8 pb-[clamp(64px,8vw,112px)] max-[650px]:px-5 max-[650px]:pt-5">
@@ -112,7 +143,10 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
             {seriesTitle}
           </h1>
         </div>
-        <ArrowLink href="/gallery" className="gap-3 text-[11px] max-[650px]:text-[10px]">
+        <ArrowLink
+          href="/gallery"
+          className="gap-3 text-[11px] max-[650px]:text-[10px]"
+        >
           Zur Galerie
         </ArrowLink>
       </div>
@@ -186,7 +220,10 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
         </button>
       </section>
 
-      <div className="mt-3 flex justify-center font-mono text-[10px] tracking-[0.04em] text-[color:var(--muted)]" aria-live="polite">
+      <div
+        className="mt-3 flex justify-center font-mono text-[10px] tracking-[0.04em] text-[color:var(--muted)]"
+        aria-live="polite"
+      >
         {getCounter(activeIndex, count)}
       </div>
 
@@ -219,12 +256,27 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
               <span aria-hidden="true">×</span>
             </button>
 
-            <div className="absolute inset-x-[72px] top-[58px] bottom-[70px] max-[650px]:inset-x-3 max-[650px]:top-[52px] max-[650px]:bottom-[76px]">
+            <div
+              className="absolute inset-x-[72px] top-[58px] bottom-[70px] touch-pan-y max-[650px]:inset-x-3 max-[650px]:top-[52px] max-[650px]:bottom-[76px]"
+              onTouchStart={(event) => {
+                revealLightboxArrows();
+                handleTouchStart(event);
+              }}
+              onTouchEnd={(event) => {
+                handleTouchEnd(event);
+                revealLightboxArrows();
+              }}
+              onTouchCancel={() => {
+                touchStartX.current = null;
+              }}
+            >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   className="absolute inset-0"
                   key={`lightbox-${activeImage.src}`}
-                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.99 }}
+                  initial={
+                    shouldReduceMotion ? false : { opacity: 0, scale: 0.99 }
+                  }
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.99 }}
                   transition={transition}
@@ -233,7 +285,6 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
                     src={activeImage.src}
                     alt={activeImage.alt}
                     fill
-                    priority
                     sizes="100vw"
                     className="object-contain"
                   />
@@ -242,25 +293,45 @@ export function GallerySlideshow({ categoryTitle, seriesTitle, images }: Gallery
             </div>
 
             <button
-              className="absolute top-1/2 left-5 z-20 grid size-11 -translate-y-1/2 place-items-center border border-white/20 bg-black/35 text-[21px] text-white/90 hover:bg-black/60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white max-[650px]:left-2 max-[650px]:size-9"
-              onClick={showPrevious}
+              className={`absolute top-1/2 left-5 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/40 text-2xl text-white transition-opacity duration-300 max-[650px]:left-2 max-[650px]:size-9 ${
+                lightboxArrowsVisible
+                  ? "max-[650px]:opacity-100"
+                  : "max-[650px]:pointer-events-none max-[650px]:opacity-0"
+              }`}
+              onClick={() => {
+                showPrevious();
+                revealLightboxArrows();
+              }}
               aria-label="Vorheriges Bild"
             >
-              <span aria-hidden="true">←</span>
+              ←
             </button>
             <button
-              className="absolute top-1/2 right-5 z-20 grid size-11 -translate-y-1/2 place-items-center border border-white/20 bg-black/35 text-[21px] text-white/90 hover:bg-black/60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white max-[650px]:right-2 max-[650px]:size-9"
-              onClick={showNext}
+              className={`absolute top-1/2 right-5 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/40 text-2xl text-white transition-opacity duration-300 max-[650px]:right-2 max-[650px]:size-9 ${
+                lightboxArrowsVisible
+                  ? "max-[650px]:opacity-100"
+                  : "max-[650px]:pointer-events-none max-[650px]:opacity-0"
+              }`}
+              onClick={() => {
+                showNext();
+                revealLightboxArrows();
+              }}
               aria-label="Nächstes Bild"
             >
-              <span aria-hidden="true">→</span>
+              →
             </button>
 
             <div className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-4 max-[650px]:inset-x-4 max-[650px]:bottom-4">
-              <span className="font-mono text-[10px] tracking-[0.04em] text-white/65" aria-live="polite">
+              <span
+                className="font-mono text-[10px] tracking-[0.04em] text-white/65"
+                aria-live="polite"
+              >
                 {getCounter(activeIndex, count)}
               </span>
-              <ArrowLink href="/contact" className="gap-2 border-white/25 pb-[5px] text-[11px] opacity-75 max-[650px]:text-[10px]">
+              <ArrowLink
+                href="/contact"
+                className="gap-2 border-white/25 pb-[5px] text-[11px] opacity-75 max-[650px]:text-[10px]"
+              >
                 Print anfragen
               </ArrowLink>
             </div>

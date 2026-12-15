@@ -139,22 +139,67 @@ const biography = [
   },
 ];
 
-const awards = [
-  { name: "Platzhalter-Auszeichnung I", year: "20XX" },
-  { name: "Platzhalter-Auszeichnung II", year: "20XX" },
-  { name: "Platzhalter-Auszeichnung III", year: "20XX" },
-  { name: "Platzhalter-Auszeichnung IV", year: "20XX" },
-  { name: "Platzhalter-Auszeichnung V", year: "20XX" },
+export const awards = [
+  {
+    name: "Nominierung",
+    text: "Für den Deutschen Engagementpreis 2015",
+    year: "2015",
+  },
+  {
+    name: "Preis",
+    text: "25 Jahre Mauerfall: Geschichte erinnern – Gegenwart gestalten",
+    year: "2014",
+  },
+  {
+    name: "Konrad-Wolf-Preis 2013",
+    text: "An Ostkreuz Agentur der Fotografen",
+    year: "2013",
+  },
+  {
+    name: "Einheitspreis – Bürgerpreis der Deutschen Einheit",
+    text: "Für sein Lebenswerk",
+    year: "2006",
+  },
+  {
+    name: "Erhalt des Bundesverdienstkreuzes",
+    text: "",
+    year: "1997",
+  },
 ];
 
-const collections = [
-  "Platzhalter-Sammlung 01",
-  "Platzhalter-Sammlung 02",
-  "Platzhalter-Sammlung 03",
-  "Platzhalter-Sammlung 04",
-  "Platzhalter-Sammlung 05",
-  "Platzhalter-Sammlung 06",
-  "Platzhalter-Sammlung 07",
+export const collections = [
+  {
+    name: "Deutsches Historisches Museum Berlin",
+    text: "Berlin",
+  },
+  {
+    name: "Stadtmuseum Berlin",
+    text: "Berlin",
+  },
+  {
+    name: "Zeitgeschichtliches Forum Leipzig",
+    text: "Stiftung Haus der Geschichte der Bundesrepublik Deutschland, Leipzig",
+  },
+  {
+    name: "Forschungs- und Gedenkstätte Normannenstraße, ASTAK e.V.",
+    text: "Berlin",
+  },
+  {
+    name: "McKinsey & Company",
+    text: "Berlin",
+  },
+  {
+    name: "dug Telecom AG",
+    text: "Berlin",
+  },
+  {
+    name: "bauderfilm",
+    text: "Berlin",
+  },
+  {
+    name: "Weitere Sammlungen",
+    text: "u.a.: Giovanni di Lorenzo, Hamburg/Berlin; Martin Schöller, New York",
+  },
 ];
 
 function SectionEyebrow({ children }: { children: ReactNode }) {
@@ -267,15 +312,22 @@ export default function AboutPage() {
               Auszeichnungen
             </h2>
             <ul className="m-0 list-none border-b border-[color:var(--border)] p-0">
-              {awards.map((award) => (
+              {awards.map((award, index) => (
                 <li
-                  className="grid grid-cols-[minmax(0,1fr)_52px] items-baseline gap-4 border-b border-[color:var(--border)] py-[15px] last:border-b-0"
-                  key={award.name}
+                  className="grid grid-cols-[minmax(0,1fr)_max-content] items-start gap-4 border-b border-[color:var(--border)] py-[15px] last:border-b-0"
+                  key={`${award.name}-${index}`}
                 >
-                  <span className="text-[13px] leading-[1.55] text-[color:var(--foreground)]">
-                    {award.name}
-                  </span>
-                  <span className="justify-self-end font-mono text-[10px] tracking-[0.035em] text-[color:var(--muted)]">
+                  <div className="min-w-0">
+                    <h3 className="m-0 text-[13px] font-[430] leading-[1.55] text-[color:var(--foreground)]">
+                      {award.name}
+                    </h3>
+                    {award.text && (
+                      <p className="mt-1 mb-0 text-[13px] leading-[1.55] text-[#aaa9a6]">
+                        {award.text}
+                      </p>
+                    )}
+                  </div>
+                  <span className="justify-self-end whitespace-nowrap pt-1 font-mono text-[10px] tracking-[0.035em] text-[color:var(--muted)]">
                     {award.year}
                   </span>
                 </li>
@@ -291,12 +343,19 @@ export default function AboutPage() {
               Sammlungen
             </h2>
             <ul className="m-0 list-none border-b border-[color:var(--border)] p-0">
-              {collections.map((collection) => (
+              {collections.map((collection, index) => (
                 <li
-                  className="border-b border-[color:var(--border)] py-[13px] text-[13px] leading-[1.55] text-[color:var(--foreground)] last:border-b-0"
-                  key={collection}
+                  className="border-b border-[color:var(--border)] py-[13px] last:border-b-0"
+                  key={`${collection.name}-${index}`}
                 >
-                  {collection}
+                  <h3 className="m-0 text-[13px] font-[430] leading-[1.55] text-[color:var(--foreground)]">
+                    {collection.name}
+                  </h3>
+                  {collection.text && (
+                    <p className="mt-1 mb-0 text-[13px] leading-[1.55] text-[#aaa9a6]">
+                      {collection.text}
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>

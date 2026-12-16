@@ -30,7 +30,7 @@ function BookLeaf({ front, back, rotation, zIndex, dragging, onClick }: BookLeaf
     <button
       type="button"
       data-book-surface
-      className="absolute top-0 right-0 h-full w-1/2 touch-pan-y border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--foreground)]"
+      className="cursor-grab active:cursor-grabbing absolute top-0 right-0 h-full w-1/2 touch-pan-y border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--foreground)]"
       style={{
         zIndex,
         transform: `rotateY(${rotation}deg)`,
@@ -233,7 +233,7 @@ export function BookExperience() {
         <button
           type="button"
           data-book-surface
-          className="absolute top-0 right-0 h-full w-1/2 touch-pan-y border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--foreground)]"
+          className="cursor-grab active:cursor-grabbing absolute top-0 right-0 h-full w-1/2 touch-pan-y border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--foreground)]"
           style={{
             zIndex: step > 0 ? 5 : 20,
             transform: `rotateY(${rotationFor(step > 0 ? "cover-back" : "cover-forward", step > 0)}deg)`,

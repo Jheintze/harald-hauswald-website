@@ -6,8 +6,9 @@ export default function ContactPage() {
     "idle" | "sending" | "success" | "error"
   >("idle");
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
     setStatus("sending");
 
     const formData = new FormData(event.currentTarget);
@@ -25,10 +26,11 @@ export default function ContactPage() {
 
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success === true) {
         setStatus("success");
-        event.currentTarget.reset();
+        form.reset();
       } else {
+        console.error("Web3Forms error:", result);
         setStatus("error");
       }
     } catch {

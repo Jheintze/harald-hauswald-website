@@ -255,14 +255,14 @@ export function BookExperience() {
         <span className="pointer-events-none absolute top-0 bottom-0 left-1/2 z-40 w-px bg-black/10" aria-hidden="true" />
       </div>
 
-      <div className="mt-5 flex flex-col items-center gap-3 text-center">
-        <p className="m-0 text-[12px] leading-[1.6] text-[color:var(--muted)]">
-          Blättern Sie durch das Buch, um einen Einblick zu erhalten.
-        </p>
-        <ArrowLink href="/contact" className="gap-3 text-[11px]">
-          Buch bestellen
-        </ArrowLink>
-      </div>
+      <div className="mt-7 flex items-center justify-between gap-6">
+  <p className="m-0 text-[12px] leading-[1.6] text-[color:var(--muted)]">
+    Blättern Sie durch das Buch, um einen Einblick zu erhalten.
+  </p>
+  <ArrowLink href="/contact" className="shrink-0 gap-3 text-[11px]">
+    Buch bestellen
+  </ArrowLink>
+</div>
     </div>
   );
 }

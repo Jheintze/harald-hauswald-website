@@ -257,7 +257,7 @@ export function BookExperience() {
 
       <div className="mt-7 flex items-center justify-between gap-6">
   <p className="m-0 text-[12px] leading-[1.6] text-[color:var(--muted)]">
-    Blättern Sie durch das Buch, um einen Einblick zu erhalten.
+   Öffnen Sie das Buch durch Ziehen oder Wischen und blättern Sie durch die ersten Seiten.
   </p>
   <ArrowLink href="/contact" className="shrink-0 gap-3 text-[11px]">
     Buch bestellen

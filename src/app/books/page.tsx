@@ -18,7 +18,7 @@ export default function BooksPage() {
         </p>
 
         <div className="mt-8 max-w-[590px] space-y-5 text-[14px] leading-[1.8] text-[#aaa9a6] max-[650px]:mt-6 max-[650px]:text-[13px]">
-          <p className="m-0">
+          <p className="m-0 mb-3">
             Der Fotograf Harald Hauswald hat Anfang der 1980er-Jahre kurz vor
             dem endgültigen Verschwinden des historischen Passage-Kaufhauses
             zwischen Oranienburger und Friedrichstraße die besondere Ästhetik

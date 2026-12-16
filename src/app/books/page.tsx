@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BookExperience } from "../components/book-experience";
 
 export default function BooksPage() {
   return (
@@ -53,28 +53,7 @@ export default function BooksPage() {
         className="flex min-w-0 items-center justify-center py-8 max-[850px]:py-0"
         aria-label="Buchcover KaDeO"
       >
-        <div className="relative aspect-[2/1] w-full max-w-[760px] max-[850px]:aspect-square max-[850px]:max-w-[min(88vw,460px)]">
-          <div className="absolute top-1/2 right-[1%] aspect-square w-[49%] -translate-y-1/2 max-[850px]:right-0 max-[850px]:w-full">
-            <div
-              className="absolute inset-[1%] translate-x-[1.3%] translate-y-[1.3%] bg-[color:var(--foreground)] shadow-[2px_5px_10px_rgb(0_0_0_/_0.28)]"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-0 overflow-hidden bg-[var(--surface)] shadow-[0_12px_20px_rgb(0_0_0_/_0.22)]"
-              aria-hidden="true"
-            >
-              <Image
-                src="/kadeo.jpeg"
-                alt="Cover des Fotobuchs KaDeO – Kaufhaus des Ostens, Gesichter eingefangen"
-                fill
-                sizes="(max-width: 850px) 88vw, 380px"
-                className="object-cover"
-                priority
-              />
-              <span className="absolute inset-y-0 left-0 w-[1.5%] bg-black/15" />
-            </div>
-          </div>
-        </div>
+        <BookExperience />
       </section>
     </main>
   );

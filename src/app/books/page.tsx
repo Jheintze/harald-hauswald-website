@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { BookExperience } from "../components/book-experience";
+import { books } from "./books-data";
 
 export default function BooksPage() {
   return (
@@ -54,6 +56,40 @@ export default function BooksPage() {
         aria-label="Buchcover KaDeO"
       >
         <BookExperience />
+      </section>
+
+      <section
+        className="col-span-full mt-[clamp(70px,10vw,132px)] border-t border-[color:var(--border)] pt-[clamp(34px,5vw,58px)]"
+        aria-labelledby="more-books-title"
+      >
+        <h2
+          className="m-0 text-[clamp(25px,3vw,34px)] font-[430] leading-[1.1] tracking-[-0.055em]"
+          id="more-books-title"
+        >
+          Weitere Bücher
+        </h2>
+
+        <div className="mt-[clamp(30px,4vw,48px)] grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 max-[650px]:gap-x-4 max-[650px]:gap-y-8">
+          {books.map((book) => (
+            <article className="min-w-0" key={book.image}>
+              <div className="relative aspect-[0.78] w-full bg-[var(--surface)]">
+                <Image
+                  src={book.image}
+                  alt={`Buchcover: ${book.title}`}
+                  fill
+                  sizes="(max-width: 650px) 45vw, (max-width: 1024px) 30vw, 18vw"
+                  className="object-contain"
+                />
+              </div>
+              <h3 className="mt-[13px] mb-0 text-[13px] font-[430] leading-[1.4] tracking-[-0.02em]">
+                {book.title}
+              </h3>
+              <p className="mt-[5px] mb-0 font-mono text-[9px] leading-[1.5] tracking-[0.025em] text-[color:var(--muted)]">
+                {book.publisher} · {book.year}
+              </p>
+            </article>
+          ))}
+        </div>
       </section>
     </main>
   );

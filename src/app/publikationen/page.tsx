@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BookExperience } from "../components/book-experience";
 import { books } from "./books-data";
+import { films } from "./films-data";
 
 export default function BooksPage() {
   return (
@@ -86,6 +87,40 @@ export default function BooksPage() {
               </h3>
               <p className="mt-2 mb-0 font-mono text-[10px] leading-[1.5] tracking-[0.025em] text-[color:var(--muted)]">
                 {book.publisher} · {book.year}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        className="col-span-full mt-[clamp(70px,10vw,132px)] border-t border-[color:var(--border)] pt-[clamp(34px,5vw,58px)]"
+        aria-labelledby="documentaries-title"
+      >
+        <h2
+          className="m-0 text-[clamp(25px,3vw,34px)] font-[430] leading-[1.1] tracking-[-0.055em]"
+          id="documentaries-title"
+        >
+          Dokumentarfilme
+        </h2>
+
+        <div className="mt-[clamp(42px,6vw,72px)] grid grid-cols-2 gap-x-7 gap-y-14 sm:grid-cols-3 sm:gap-x-9 sm:gap-y-16 lg:gap-x-12 lg:gap-y-20">
+          {films.map((film) => (
+            <article className="min-w-0" key={film.image}>
+              <div className="relative aspect-[1.5] w-full">
+                <Image
+                  src={film.image}
+                  alt={`Filmstill: ${film.title}`}
+                  fill
+                  sizes="(max-width: 650px) 92vw, (max-width: 1024px) 44vw, 30vw"
+                  className="object-contain object-left"
+                />
+              </div>
+              <h3 className="mt-4 mb-0  whitespace-pre-line text-[15px] font-[430] leading-[1.4] tracking-[-0.02em]">
+                {film.title}
+              </h3>
+              <p className="mt-2 mb-0font-mono text-[10px] leading-[1.5] tracking-[0.025em] text-[color:var(--muted)]">
+                {film.year}
               </p>
             </article>
           ))}

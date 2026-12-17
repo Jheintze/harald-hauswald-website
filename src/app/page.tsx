@@ -137,7 +137,7 @@ function FeaturedBook() {
         <p className="mt-[25px] mb-[29px] max-w-[340px] text-[13px] leading-[1.8] text-[#aaa9a6] max-[650px]:mt-[20px] max-[650px]:mb-6">
           Bilder halten den Blick auf die Welt offen. Eine Auswahl an Büchern, Editionen und gedruckten Arbeiten.
         </p>
-        <ArrowLink href="/books">Bücher entdecken</ArrowLink>
+        <ArrowLink href="/books">Publikationen entdecken</ArrowLink>
       </div>
       <figure className="m-0 min-w-0 max-[650px]:w-[min(80%,340px)] max-[650px]:self-center">
         <div className="relative aspect-[0.79] w-full bg-[#090909]">

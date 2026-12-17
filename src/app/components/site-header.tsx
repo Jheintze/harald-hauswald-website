@@ -3,7 +3,7 @@ import Link from "next/link";
 const navigation = [
   { label: "Aktuelles", href: "/news" },
   { label: "Galerie", href: "/gallery" },
-  { label: "Bücher", href: "/books" },
+  { label: "Publikationen", href: "/books" },
   { label: "Über", href: "/about" },
   { label: "Kontakt", href: "/contact" },
 ];

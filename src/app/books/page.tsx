@@ -29,15 +29,15 @@ export default function BooksPage() {
             ein letztes Mal erahnen.
           </p>
           <p className="m-0">
-            Der Charme des Verfalls, des Ruinösen, Unperfekten und Improvisierten
-            war an vielen Stellen typisch für die DDR und prägte so auch das
-            Leben der Menschen. Daher hat Hauswald den Aufnahmen des Gebäudes
-            zeitgenössische Porträts gegenübergestellt: Gesichter aus Ost-Berlin,
-            Menschen, die sich kreativ und unverdrossen arrangierten in einer
-            dem Verfall preisgegebenen Umwelt. Dies sollte für Harald Hauswald
-            ein Hauptthema seiner fotografischen Kunst werden und seine Bilder
-            später berühmt machen. Hier begegnen wir ihm in frühen Aufnahmen,
-            nur wenige Jahre nach seiner Ankunft in Berlin.
+            Der Charme des Verfalls, des Ruinösen, Unperfekten und
+            Improvisierten war an vielen Stellen typisch für die DDR und prägte
+            so auch das Leben der Menschen. Daher hat Hauswald den Aufnahmen des
+            Gebäudes zeitgenössische Porträts gegenübergestellt: Gesichter aus
+            Ost-Berlin, Menschen, die sich kreativ und unverdrossen arrangierten
+            in einer dem Verfall preisgegebenen Umwelt. Dies sollte für Harald
+            Hauswald ein Hauptthema seiner fotografischen Kunst werden und seine
+            Bilder später berühmt machen. Hier begegnen wir ihm in frühen
+            Aufnahmen, nur wenige Jahre nach seiner Ankunft in Berlin.
           </p>
         </div>
 
@@ -69,22 +69,22 @@ export default function BooksPage() {
           Weitere Bücher
         </h2>
 
-        <div className="mt-[clamp(30px,4vw,48px)] grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 max-[650px]:gap-x-4 max-[650px]:gap-y-8">
+        <div className="mt-[clamp(42px,6vw,72px)] grid grid-cols-2 gap-x-7 gap-y-14 sm:grid-cols-3 sm:gap-x-9 sm:gap-y-16 lg:gap-x-12 lg:gap-y-20">
           {books.map((book) => (
             <article className="min-w-0" key={book.image}>
-              <div className="relative aspect-[0.78] w-full bg-[var(--surface)]">
+              <div className="relative aspect-[0.78] w-full">
                 <Image
                   src={book.image}
                   alt={`Buchcover: ${book.title}`}
                   fill
-                  sizes="(max-width: 650px) 45vw, (max-width: 1024px) 30vw, 18vw"
+                  sizes="(max-width: 650px) 45vw, (max-width: 1024px) 30vw, 28vw"
                   className="object-contain"
                 />
               </div>
-              <h3 className="mt-[13px] mb-0 text-[13px] font-[430] leading-[1.4] tracking-[-0.02em]">
+              <h3 className="mt-4 mb-0 text-[15px] font-[430] leading-[1.4] tracking-[-0.02em]">
                 {book.title}
               </h3>
-              <p className="mt-[5px] mb-0 font-mono text-[9px] leading-[1.5] tracking-[0.025em] text-[color:var(--muted)]">
+              <p className="mt-2 mb-0 font-mono text-[10px] leading-[1.5] tracking-[0.025em] text-[color:var(--muted)]">
                 {book.publisher} · {book.year}
               </p>
             </article>

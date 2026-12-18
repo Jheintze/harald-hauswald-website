@@ -1,31 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { NewsList } from "./components/news-list";
+import { news } from "./news/news-data";
 
-
-const news = [
-  {
-    date: "18.09.2024",
-      title: "Berlin im Blick",
-    description:
-      "Ausgewählte Fotografien aus Berlin, gesehen über vier Jahrzehnte, kommen in einer Ausstellung zusammen.",
-    category: "Ausstellung",
-  },
-  {
-    date: "06.06.2024",
-    title: "Die Straßen erzählen",
-    description:
-      "Ein Abend mit Bildern und Gesprächen über die Menschen und Orte, die eine Stadt prägen.",
-    category: "Gespräch",
-  },
-  {
-    date: "21.03.2024",
-    title: "Hauswald im Buch",
-    description:
-      "Eine Auswahl an Fotografien und Publikationen ist im Lesesaal zu sehen.",
-    category: "Einblick",
-  },
-];
 
 function SectionEyebrow({ children }: { children: ReactNode }) {
   return (
@@ -66,7 +44,6 @@ function NewsSection() {
     >
       <div className="flex items-end justify-between gap-6 border-b border-[color:var(--border)] pb-[30px] max-[650px]:pb-[23px]">
         <div>
-          <SectionEyebrow>Aus dem Archiv</SectionEyebrow>
           <h2
             className="mt-[13px] mb-0 ml-[-0.04em] text-[clamp(42px,5.5vw,76px)] leading-[0.95] font-[430] tracking-[-0.075em] max-[650px]:text-[52px]"
             id="news-title"
@@ -78,41 +55,7 @@ function NewsSection() {
           Alle Neuigkeiten
         </ArrowLink>
       </div>
-      <div className="border-b border-[color:var(--border)]" id="news-list">
-        {news.map((item, index) => (
-          <article
-            className="grid min-h-[166px] grid-cols-[44px_minmax(112px,0.55fr)_minmax(0,1.8fr)_28px] items-center gap-[clamp(18px,3vw,46px)] border-b border-[color:var(--border)] py-[25px] last:border-b-0 max-[650px]:min-h-0 max-[650px]:grid-cols-[29px_1fr_20px] max-[650px]:gap-x-[15px] max-[650px]:gap-y-[10px] max-[650px]:py-[22px] max-[650px]:pb-6"
-            key={item.title}
-          >
-            <span className="font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)] max-[650px]:col-[1] max-[650px]:row-[1]">
-              0{index + 1}
-            </span>
-            <time
-              className="self-center font-mono text-[10px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)] max-[650px]:col-[2] max-[650px]:row-[1] max-[650px]:justify-self-start"
-              dateTime={item.date.split(".").reverse().join("-")}
-            >
-              {item.date}
-            </time>
-            <div className="max-[650px]:col-[2] max-[650px]:row-[2]">
-              <p className="mt-0 mb-2 font-mono text-[9px] leading-[1.5] tracking-[0.07em] text-[color:var(--muted)] uppercase">
-                {item.category}
-              </p>
-              <h3 className="m-0 text-[clamp(19px,2.2vw,28px)] leading-[1.2] font-[430] tracking-[-0.045em] max-[650px]:text-[21px]">
-                {item.title}
-              </h3>
-              <p className="mt-[9px] mb-0 max-w-[530px] text-[12px] leading-[1.65] text-[#9d9d99] max-[650px]:text-[11px]">
-                {item.description}
-              </p>
-            </div>
-            <span
-              className="justify-self-end font-mono text-[14px] leading-[1.5] tracking-[0.035em] text-[#b6b6b2] max-[650px]:col-[3] max-[650px]:row-[1]"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-          </article>
-        ))}
-      </div>
+      <NewsList entries={news.slice(0, 3)} />
     </section>
   );
 }

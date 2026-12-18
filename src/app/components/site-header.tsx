@@ -5,6 +5,7 @@ const navigation = [
   { label: "Galerie", href: "/gallery" },
   { label: "Publikationen", href: "/publications" },
   { label: "Über", href: "/about" },
+  { label: "Archiv", href: "/archiv" },
   { label: "Kontakt", href: "/contact" },
 ];
 

@@ -1,4 +1,5 @@
 import type { NewsEntry } from "../news/news-data";
+import { ArrowLink } from "./arrow-link";
 
 export function NewsList({ entries }: { entries: NewsEntry[] }) {
   return (
@@ -24,19 +25,18 @@ export function NewsList({ entries }: { entries: NewsEntry[] }) {
             <h3 className="m-0 text-[clamp(19px,2.2vw,28px)] leading-[1.2] font-[430] tracking-[-0.045em] max-[650px]:text-[21px]">
               {item.title}
             </h3>
-            <p className="mt-3 mb-0 text-[12px] leading-[1.65] text-[#9d9d99] max-[650px]:text-[11px]">
+            <p className="mt-3 mb-0 w-full max-w-[720px] text-[12px] leading-[1.65] text-[#9d9d99] max-[650px]:text-[11px]">
               {item.description}
             </p>
             {item.externalLink && (
-              <a
-                className="mt-5 inline-flex w-fit self-end border-b border-[#585856] pb-[9px] text-[12px] leading-[1.3] text-[color:var(--foreground)] hover:text-[color:var(--foreground)] focus-visible:outline-1 focus-visible:outline-offset-4 max-[650px]:self-start max-[650px]:text-[11px]"
+              <ArrowLink
                 href={item.externalLink.href}
+                className="mt-5 self-end max-[650px]:self-start max-[650px]:text-[11px]"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${item.externalLink.label} (öffnet in neuem Tab)`}
               >
                 {item.externalLink.label}
-              </a>
+              </ArrowLink>
             )}
           </div>
         </article>

@@ -15,7 +15,7 @@ export function Footer({ year }: { year: number }) {
         <button
           type="button"
           onClick={scrollToTop}
-          className="col-start-2 row-start-1 justify-self-center whitespace-nowrap py-1 hover:text-[color:var(--foreground)] focus-visible:outline focus-visible:outline-offset-4 max-[800px]:col-span-2 max-[800px]:col-start-1 max-[800px]:row-start-2 max-[390px]:row-start-3"
+          className="col-start-2 row-start-1 cursor-pointer justify-self-center whitespace-nowrap py-1 hover:text-[color:var(--foreground)] focus-visible:outline focus-visible:outline-offset-4 max-[800px]:col-span-2 max-[800px]:col-start-1 max-[800px]:row-start-2 max-[390px]:row-start-3"
         >
           <span aria-hidden="true">↑</span> {t["legal.backToTop"]}
         </button>

@@ -1,11 +1,12 @@
 "use client";
-import { useTranslations } from "../i18n/provider";
+import { useLocale, useTranslations } from "../i18n/provider";
 
 import Image from "next/image";
 import { LocalizedLink as Link } from "../i18n/provider";
 import type { ReactNode } from "react";
 import { NewsList } from "./components/news-list";
 import { news } from "./news/news-data";
+import { publicationCopy } from "./publications/publication-copy";
 
 
 function SectionEyebrow({ children }: { children: ReactNode }) {
@@ -62,6 +63,7 @@ function NewsSection() {
 
 function FeaturedBook() {
   const t = useTranslations();
+  const locale = useLocale();
   return (
     <section
       className="grid min-h-[570px] grid-cols-[minmax(0,1fr)_minmax(250px,0.8fr)_28px] items-center gap-[clamp(34px,8vw,126px)] bg-[var(--surface)] px-[clamp(24px,6.5vw,100px)] py-[clamp(46px,7vw,100px)] max-[900px]:grid-cols-[minmax(0,1fr)_minmax(210px,0.8fr)] max-[900px]:gap-12 max-[650px]:mx-[-20px] max-[650px]:flex max-[650px]:flex-col max-[650px]:items-stretch max-[650px]:gap-[39px] max-[650px]:px-5 max-[650px]:pt-[58px] max-[650px]:pb-[52px]"
@@ -69,30 +71,34 @@ function FeaturedBook() {
       aria-labelledby="book-section-title"
     >
       <div className="max-w-[410px]">
-        <SectionEyebrow>{t["home.eyebrow"]}</SectionEyebrow>
+        <SectionEyebrow>{t["pub.new"]}</SectionEyebrow>
         <h2
           className="mt-[26px] mb-0 ml-[-0.04em] text-[clamp(39px,5.15vw,68px)] leading-[1.02] font-[430] tracking-[-0.075em] max-[650px]:text-[50px]"
           id="book-section-title"
-        >{t["home.title1"]}<br />{t["home.title2"]}</h2>
-        <p className="mt-[25px] mb-[29px] max-w-[340px] text-[13px] leading-[1.8] text-[#aaa9a6] max-[650px]:mt-[20px] max-[650px]:mb-6">{t["home.booksIntro"]}</p>
-        <ArrowLink href="/publications">{t["home.books"]}</ArrowLink>
+        >KaDeO</h2>
+        <p className="mt-[25px] mb-[29px] max-w-[340px] text-[13px] leading-[1.8] text-[#aaa9a6] max-[650px]:mt-[20px] max-[650px]:mb-6">
+          {t["pub.subtitle"]}<br />{publicationCopy[locale].first}
+        </p>
+        <ArrowLink href="/produkt/kadeo">{t["pub.order"]}</ArrowLink>
       </div>
       <figure className="m-0 min-w-0 max-[650px]:w-[min(80%,340px)] max-[650px]:self-center">
         <div className="relative aspect-[0.79] w-full bg-[#090909]">
           <Image
-            src="/placeholders/book.jpg"
-            alt={t["home.bookAlt"]}
+            src="/kadeo.jpeg"
+            alt={t["pub.coverAlt"]}
             fill
             sizes="(max-width: 720px) 72vw, 310px"
-            className="grayscale object-cover"
+            className="object-contain"
           />
         </div>
         <figcaption className="flex items-start justify-between gap-3 pt-[15px]">
           <div>
-            <span className="font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)]">{t["home.selected"]}</span>
-            <h3 className="mt-[5px] mb-0 text-[14px] font-[450] tracking-[-0.025em]" id="book-title">{t["home.bookTitle"]}</h3>
+            <span className="font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)]">{t["pub.format"]}</span>
+            <h3 className="mt-[5px] mb-0 text-[14px] font-[450] tracking-[-0.025em]" id="book-title">280 × 280 mm</h3>
           </div>
-          <span className="pt-[14px] text-right font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)]">{t["home.volume"]}</span>
+          <span className="pt-[14px] text-right font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)]">
+            {t["shop.unsigned"]} · 39 €<br />{t["shop.signed"]} · 49 €
+          </span>
         </figcaption>
       </figure>
       <div

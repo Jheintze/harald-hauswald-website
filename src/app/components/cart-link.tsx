@@ -1,12 +1,14 @@
 "use client";
 
-import Link from "next/link";
+import { LocalizedLink as Link } from "../../i18n/provider";
 import { useCart } from "../shop/cart-store";
+import { useTranslations } from "../../i18n/provider";
 
 export function CartLink() {
   const { count } = useCart();
+  const t = useTranslations();
   return (
-    <Link href="/warenkorb" aria-label={`Warenkorb, ${count} Artikel`}
+    <Link href="/warenkorb" aria-label={`${t["nav.cart"]}, ${count} ${t["common.items"]}`}
       className="relative inline-flex size-9 shrink-0 items-center justify-center text-[color:var(--foreground)] hover:text-[color:var(--muted)] focus-visible:outline-1 focus-visible:outline-offset-2">
       <svg width="19" height="21" viewBox="0 0 20 22" fill="none" aria-hidden="true">
         <path d="M3 7h14l1 13H2L3 7Z" stroke="currentColor" strokeWidth="1.25" />

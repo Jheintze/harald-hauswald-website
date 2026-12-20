@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LocalizedLink as Link } from "../../i18n/provider";
 import type { ReactNode } from "react";
 
 type ArrowLinkProps = {

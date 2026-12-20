@@ -1,3 +1,8 @@
+"use client";
+import { useTranslations } from "../../i18n/provider";
+import { useLocale } from "../../i18n/provider";
+import { aboutCopy } from "./about-copy";
+import { localizedRecord } from "../../i18n/content";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { biography, awards, collections } from "./about-data";
@@ -13,17 +18,19 @@ function SectionEyebrow({ children }: { children: ReactNode }) {
 }
 
 export default function AboutPage() {
+  const t = useTranslations();
+  const locale = useLocale();
   return (
     <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] pt-[clamp(42px,6vw,78px)] pb-[clamp(82px,10vw,132px)] max-[650px]:px-5 max-[650px]:pt-10">
       <section
         className="mt-[clamp(20px,3vw,40px)] grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-[clamp(40px,5vw,76px)] max-[760px]:grid-cols-1 max-[760px]:gap-8"
-        aria-label="Einführung"
+        aria-label={t["about.intro"]}
       >
         <figure className="m-0 w-full max-w-[420px] max-[760px]:max-w-[min(100%,420px)]">
           <div className="relative aspect-[0.78] w-full bg-[var(--surface)]">
             <Image
               src="/hauswald.jpg"
-              alt="Porträt von Harald Hauswald"
+              alt={t["about.portrait"]}
               fill
               sizes="(max-width: 760px) 90vw, 420px"
               className="object-cover grayscale"
@@ -32,41 +39,18 @@ export default function AboutPage() {
         </figure>
 
         <div className="max-w-[680px] pt-1">
-          <SectionEyebrow>Fotograf · Berlin</SectionEyebrow>
+          <SectionEyebrow>{t["common.photographer"]}</SectionEyebrow>
 
           <h1 className="mt-5 mb-0 ml-[-0.055em] text-[clamp(40px,4vw,54px)] leading-[0.98] font-[430] tracking-[-0.085em] max-[650px]:text-[42px]">
             Harald Hauswald
           </h1>
 
           <div className="mt-8 max-w-[620px] text-[15px] leading-[1.8] text-[#aaa9a6] max-[650px]:mt-6 max-[650px]:text-[14px]">
-            <p className="m-0 mb-6">
-              Harald Hauswald wurde 1954 in der sächsischen Provinz in Radebeul,
-              bei Dresden geboren.
-            </p>
+            <p className="m-0 mb-6">{aboutCopy[locale].first}</p>
 
-            <p className="m-0 mb-6">
-              Nach einer Lehre als Fotograf und verschiedenen Jobs zog er 1978
-              nach Ostberlin. Das soziale Interesse machte ihn zusammen mit
-              seiner künstlerischen Ambition innerhalb kürzester Zeit zu einem
-              bedeutenden Fotografen des Ostens. Als einer der wenigen
-              DDR-Fotografen veröffentlichte er anfangs anonym und ab Mitte der
-              80er Jahre unter seinem richtigen Namen Fotoreportagen in
-              westlichen Magazinen wie GEO, dem Zeitmagazin oder der Taz. 1989
-              wurde Harald Hauswald in den Verband Bildender Künstler der DDR
-              (VBK) aufgenommen. Ab 1990 gründete er mit sechs weiteren
-              DDR-Fotografen die Agentur OSTKREUZ.
-            </p>
+            <p className="m-0 mb-6">{aboutCopy[locale].second}</p>
 
-            <p className="m-0">
-              Mittlerweile ist Harald Hauswald Träger des Bundesverdienstkreuzes
-              und des Bürgerpreises der deutschen Einheit. Mit mehr als 350
-              Einzelausstellungen und zahlreichen Publikationen zum Thema
-              Ost-Berlin ist er zu einem angesehenen deutschen Fotografen
-              geworden. Seine Bilder aus der Zeit vor der Wende haben das Bild
-              der DDR und die Erinnerungen an Ostberlin deutlich mitgeprägt.
-              Seine große Einzelausstellung bei C/O Berlin 2020–2022 hatte knapp
-              75.000 Besucher.
-            </p>
+            <p className="m-0">{aboutCopy[locale].third}</p>
           </div>
         </div>
       </section>
@@ -76,11 +60,9 @@ export default function AboutPage() {
           <h2
             className="m-0 border-b border-[color:var(--border)] pb-[17px] text-[22px] font-[430] leading-[1.1] tracking-[-0.045em]"
             id="biografie-title"
-          >
-            Biografie
-          </h2>
+          >{t["about.heading"]}</h2>
           <ol className="m-0 list-none border-b border-[color:var(--border)] p-0">
-            {biography.map((entry, index) => (
+            {biography.map((item) => localizedRecord(item, locale)).map((entry, index) => (
               <li
                 className="grid grid-cols-[minmax(0,1fr)_max-content] items-start gap-5 border-b border-[color:var(--border)] py-[15px] last:border-b-0 max-[650px]:gap-4 max-[650px]:py-[14px]"
                 key={`${entry.year}-${index}`}
@@ -110,11 +92,9 @@ export default function AboutPage() {
             <h2
               className="m-0 border-b border-[color:var(--border)] pb-[17px] text-[22px] font-[430] leading-[1.1] tracking-[-0.045em]"
               id="auszeichnungen-title"
-            >
-              Auszeichnungen
-            </h2>
+            >{t["about.awards"]}</h2>
             <ul className="m-0 list-none border-b border-[color:var(--border)] p-0">
-              {awards.map((award, index) => (
+                  {awards.map((item) => localizedRecord(item, locale)).map((award, index) => (
                 <li
                   className="grid grid-cols-[minmax(0,1fr)_max-content] items-start gap-4 border-b border-[color:var(--border)] py-[15px] last:border-b-0"
                   key={`${award.name}-${index}`}
@@ -141,11 +121,9 @@ export default function AboutPage() {
             <h2
               className="m-0 border-b border-[color:var(--border)] pb-[17px] text-[22px] font-[430] leading-[1.1] tracking-[-0.045em]"
               id="sammlungen-title"
-            >
-              Sammlungen
-            </h2>
+            >{t["about.collections"]}</h2>
             <ul className="m-0 list-none border-b border-[color:var(--border)] p-0">
-              {collections.map((collection, index) => (
+              {collections.map((item) => localizedRecord(item, locale)).map((collection, index) => (
                 <li
                   className="border-b border-[color:var(--border)] py-[13px] last:border-b-0"
                   key={`${collection.name}-${index}`}

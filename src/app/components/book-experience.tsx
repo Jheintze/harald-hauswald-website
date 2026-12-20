@@ -1,4 +1,6 @@
 "use client";
+import { useLocale, useTranslations } from "../../i18n/provider";
+import { galleryAlt } from "../../i18n/content";
 
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -14,8 +16,8 @@ type Gesture = {
 };
 
 type BookLeafProps = {
-  front: { src: string; alt: string };
-  back: { src: string; alt: string };
+  front: { src: string };
+  back: { src: string };
   rotation: number;
   zIndex: number;
   dragging: boolean;
@@ -25,6 +27,10 @@ type BookLeafProps = {
 const turnTransition = "transform 850ms cubic-bezier(.2,.72,.25,1)";
 
 function BookLeaf({ front, back, rotation, zIndex, dragging, onClick }: BookLeafProps) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const frontAlt = galleryAlt(front.src, locale) ?? t["book.firstAlt"];
+  const backAlt = galleryAlt(back.src, locale) ?? t["book.firstAlt"];
   return (
     <button
       type="button"
@@ -38,16 +44,16 @@ function BookLeaf({ front, back, rotation, zIndex, dragging, onClick }: BookLeaf
         transition: dragging ? "none" : turnTransition,
       }}
       onClick={onClick}
-      aria-label={rotation < -90 ? `Zurück zu ${front.alt}` : `Seite umblättern: ${front.alt}`}
+      aria-label={rotation < -90 ? `${t["book.turnTo"]} ${frontAlt}` : `${t["book.turnPage"]}: ${frontAlt}`}
     >
       <span className="pointer-events-none absolute inset-0 bg-[color:var(--foreground)] shadow-[0_2px_5px_rgb(0_0_0_/_0.16)] [backface-visibility:hidden]">
         <span className="absolute inset-0">
-          <Image src={front.src} alt={front.alt} fill sizes="(max-width: 850px) 44vw, 380px" className="pointer-events-none object-cover" />
+          <Image src={front.src} alt={frontAlt} fill sizes="(max-width: 850px) 44vw, 380px" className="pointer-events-none object-cover" />
         </span>
       </span>
       <span className="pointer-events-none absolute inset-0 bg-[color:var(--foreground)] shadow-[0_2px_5px_rgb(0_0_0_/_0.16)] [transform:rotateY(180deg)] [backface-visibility:hidden]">
         <span className="absolute inset-0">
-          <Image src={back.src} alt={back.alt} fill sizes="(max-width: 850px) 44vw, 380px" className="pointer-events-none object-cover" />
+          <Image src={back.src} alt={backAlt} fill sizes="(max-width: 850px) 44vw, 380px" className="pointer-events-none object-cover" />
         </span>
       </span>
     </button>
@@ -59,6 +65,8 @@ function clamp(value: number, min: number, max: number) {
 }
 
 export function BookExperience({ orderLink }: { orderLink: ReactNode }) {
+  const t = useTranslations();
+  const locale = useLocale();
   const [step, setStep] = useState(0);
   const [gesture, setGesture] = useState<Gesture | null>(null);
   const pointerStart = useRef<Gesture | null>(null);
@@ -157,21 +165,21 @@ export function BookExperience({ orderLink }: { orderLink: ReactNode }) {
   };
 
   const rightPage = step < 2
-    ? { src: "/placeholders/bookpage1.jpg", alt: "Person in einer Kapuze am Ufer, erste Buchseite" }
+    ? { src: "/placeholders/bookpage1.jpg" }
     : step === 2
-      ? { src: "/placeholders/Natur2.jpg", alt: "Nahaufnahme eines Bären im Schnee" }
-      : { src: "/placeholders/City3.jpg", alt: "Schmale Gasse zwischen hohen Backsteinhäusern" };
+      ? { src: "/placeholders/Natur2.jpg" }
+      : { src: "/placeholders/City3.jpg" };
 
   return (
     <div className="relative w-full max-w-[760px] max-[850px]:max-w-full">
-      <nav className="mb-3 flex items-center justify-between" aria-label="Buchnavigation">
+      <nav className="mb-3 flex items-center justify-between" aria-label={t["pub.navigation"]}>
         {step > 0 ? (
           <button
             type="button"
             data-book-arrow
             className="grid size-9 place-items-center border border-white/15 bg-transparent text-[17px] text-white/70 hover:border-white/35 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             onClick={turnBack}
-            aria-label={step === 1 ? "Buch schließen" : "Zurückblättern"}
+            aria-label={step === 1 ? t["pub.closeBook"] : t["pub.back"]}
           >
             <span aria-hidden="true">←</span>
           </button>
@@ -182,7 +190,7 @@ export function BookExperience({ orderLink }: { orderLink: ReactNode }) {
             data-book-arrow
             className="grid size-9 place-items-center border border-white/15 bg-transparent text-[17px] text-white/70 hover:border-white/35 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             onClick={turnForward}
-            aria-label={step === 0 ? "Buch öffnen" : "Weiterblättern"}
+            aria-label={step === 0 ? t["pub.openBook"] : t["pub.forward"]}
           >
             <span aria-hidden="true">→</span>
           </button>
@@ -203,14 +211,14 @@ export function BookExperience({ orderLink }: { orderLink: ReactNode }) {
         <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[color:var(--foreground)] shadow-[2px_4px_8px_rgb(0_0_0_/_0.22)]" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-y-[1%] right-0 z-[1] w-1/2 bg-[color:var(--foreground)]" aria-hidden="true">
           <div className="absolute inset-0">
-            <Image src={rightPage.src} alt={rightPage.alt} fill sizes="(max-width: 850px) 44vw, 380px" className="pointer-events-none object-cover" />
+            <Image src={rightPage.src} alt={galleryAlt(rightPage.src, locale) ?? t["book.pageAlt"]} fill sizes="(max-width: 850px) 44vw, 380px" className="pointer-events-none object-cover" />
           </div>
         </div>
 
         {step >= 2 && (
           <BookLeaf
-            front={{ src: "/placeholders/Natur2.jpg", alt: "Naturaufnahme mit einem Bären im Schnee" }}
-            back={{ src: "/placeholders/City2.jpg", alt: "Blick über eine Stadt bis zur Küste" }}
+            front={{ src: "/placeholders/Natur2.jpg" }}
+            back={{ src: "/placeholders/City2.jpg" }}
             rotation={rotationFor(step >= 3 ? "page-back" : "page-forward", step >= 3)}
             dragging={gesture?.surface === (step >= 3 ? "page-back" : "page-forward")}
             zIndex={step >= 3 ? 30 : 10}
@@ -220,8 +228,8 @@ export function BookExperience({ orderLink }: { orderLink: ReactNode }) {
 
         {step >= 1 && (
           <BookLeaf
-            front={{ src: "/placeholders/bookpage1.jpg", alt: "Erste Buchseite mit einer Person am Ufer" }}
-            back={{ src: "/placeholders/Natur1.jpg", alt: "Bergkette über einem nebelverhangenen See" }}
+            front={{ src: "/placeholders/bookpage1.jpg" }}
+            back={{ src: "/placeholders/Natur1.jpg" }}
             rotation={rotationFor(step >= 2 ? "page-back" : "page-forward", step >= 2)}
             dragging={gesture?.surface === (step >= 2 ? "page-back" : "page-forward")}
             zIndex={step >= 2 ? 20 : 10}
@@ -241,11 +249,11 @@ export function BookExperience({ orderLink }: { orderLink: ReactNode }) {
             transition: gesture?.surface === (step > 0 ? "cover-back" : "cover-forward") ? "none" : turnTransition,
           }}
           onClick={() => handleSurfaceClick(step > 0 ? "back" : "forward")}
-          aria-label={step > 0 ? "Buchdeckel schließen" : "Buch öffnen"}
+          aria-label={step > 0 ? t["pub.closeCover"] : t["pub.openBook"]}
           aria-expanded={step > 0}
         >
           <span className="pointer-events-none absolute inset-0 overflow-hidden bg-[var(--surface)] shadow-[0_12px_20px_rgb(0_0_0_/_0.24)] [backface-visibility:hidden]">
-            <Image src="/kadeo.jpeg" alt="Cover des Fotobuchs KaDeO" fill sizes="(max-width: 850px) 44vw, 380px" className="pointer-events-none object-cover" priority />
+            <Image src="/kadeo.jpeg" alt={t["pub.coverAlt"]} fill sizes="(max-width: 850px) 44vw, 380px" className="pointer-events-none object-cover" priority />
             <span className="absolute inset-y-0 left-0 w-[1.5%] bg-black/15" aria-hidden="true" />
           </span>
           <span className="pointer-events-none absolute inset-0 border border-black/10 bg-[color:var(--foreground)] shadow-[inset_0_0_0_1px_rgb(0_0_0_/_0.05)] [transform:rotateY(180deg)] [backface-visibility:hidden]" aria-hidden="true" />
@@ -255,9 +263,7 @@ export function BookExperience({ orderLink }: { orderLink: ReactNode }) {
       </div>
 
       <div className="mt-7 flex items-center justify-between gap-6">
-  <p className="m-0 text-[12px] leading-[1.6] text-[color:var(--muted)]">
-   Öffnen Sie das Buch durch Ziehen oder Wischen und blättern Sie durch die ersten Seiten.
-  </p>
+  <p className="m-0 text-[12px] leading-[1.6] text-[color:var(--muted)]">{t["pub.instructions"]}</p>
     {orderLink}
 </div>
     </div>

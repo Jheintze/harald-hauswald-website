@@ -1,4 +1,6 @@
 "use client";
+import { useLocale, useTranslations } from "../../i18n/provider";
+import { galleryImage } from "../../i18n/content";
 
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -10,7 +12,9 @@ import { productForImage } from "../shop/products";
 
 type GallerySlideshowProps = {
   categoryTitle: string;
+  categoryTitleEn: string;
   seriesTitle: string;
+  seriesTitleEn: string;
   images: GalleryImage[];
 };
 
@@ -19,10 +23,17 @@ function getCounter(index: number, total: number) {
 }
 
 export function GallerySlideshow({
-  categoryTitle,
-  seriesTitle,
-  images,
+  categoryTitle: categoryTitleDe,
+  categoryTitleEn,
+  seriesTitle: seriesTitleDe,
+  seriesTitleEn,
+  images: sourceImages,
 }: GallerySlideshowProps) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const categoryTitle = locale === "en" ? categoryTitleEn : categoryTitleDe;
+  const seriesTitle = locale === "en" ? seriesTitleEn : seriesTitleDe;
+  const images = sourceImages.map((image) => galleryImage(image, locale));
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const shouldReduceMotion = Boolean(useReducedMotion());
@@ -44,13 +55,13 @@ export function GallerySlideshow({
     null,
   );
 
-  const showPrevious = useCallback(() => {
+  const showPrevious = () => {
     setActiveIndex((index) => (index - 1 + count) % count);
-  }, [count]);
+  };
 
-  const showNext = useCallback(() => {
+  const showNext = () => {
     setActiveIndex((index) => (index + 1) % count);
-  }, [count]);
+  };
 
   const revealLightboxArrows = useCallback(() => {
     setLightboxArrowsVisible(true);
@@ -107,10 +118,10 @@ export function GallerySlideshow({
         setLightboxOpen(false);
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
-        showPrevious();
+        setActiveIndex((index) => (index - 1 + count) % count);
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
-        showNext();
+        setActiveIndex((index) => (index + 1) % count);
       } else if (event.key === "Tab" && dialogRef.current) {
         const focusable = Array.from(
           dialogRef.current.querySelectorAll<HTMLElement>(
@@ -140,7 +151,7 @@ export function GallerySlideshow({
         clearTimeout(lightboxArrowsTimeout.current);
       }
     };
-  }, [lightboxOpen, showNext, showPrevious, revealLightboxArrows]);
+  }, [lightboxOpen, count, revealLightboxArrows]);
 
   return (
     <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] pt-8 pb-[clamp(64px,8vw,112px)] max-[650px]:px-5 max-[650px]:pt-5">
@@ -156,14 +167,12 @@ export function GallerySlideshow({
         <ArrowLink
           href="/gallery"
           className="gap-3 text-[11px] max-[650px]:text-[10px]"
-        >
-          Zur Galerie
-        </ArrowLink>
+        >{t["common.backGallery"]}</ArrowLink>
       </div>
 
       <section
         className="relative mx-auto mt-7 flex h-[min(68svh,680px)] min-h-[360px] w-full max-w-[1240px] touch-pan-y items-center justify-center overflow-hidden max-[650px]:mt-5 max-[650px]:h-[min(66svh,600px)] max-[650px]:min-h-[340px]"
-        aria-label={`Bilderserie ${seriesTitle}`}
+        aria-label={`${t["gallery.series"]} ${seriesTitle}`}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={() => {
@@ -173,7 +182,7 @@ export function GallerySlideshow({
         <button
           className="absolute left-0 top-1/2 z-0 h-[76%] w-[30%] -translate-x-1/2 -translate-y-1/2 overflow-hidden bg-[var(--surface)] opacity-35 focus-visible:z-20 focus-visible:outline-1 focus-visible:outline-[color:var(--foreground)]"
           onClick={showPrevious}
-          aria-label={`Vorheriges Bild: ${images[previousIndex].alt}`}
+          aria-label={`${t["gallery.previous"]}: ${images[previousIndex].alt}`}
         >
           <Image
             src={images[previousIndex].src}
@@ -187,7 +196,7 @@ export function GallerySlideshow({
           ref={openerRef}
           className="relative z-10 h-[82%] w-[min(61.5%,460px)] cursor-zoom-in overflow-hidden bg-[var(--surface)] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--foreground)] max-[650px]:h-[78%] max-[650px]:w-[min(82%,380px)]"
           onClick={(event) => openLightbox(event.currentTarget)}
-          aria-label={`Bild groß anzeigen: ${activeImage.alt}`}
+          aria-label={`${t["gallery.enlarge"]}: ${activeImage.alt}`}
           aria-haspopup="dialog"
         >
           <span className="absolute inset-0 block">
@@ -203,7 +212,7 @@ export function GallerySlideshow({
         <button
           className="absolute right-0 top-1/2 z-0 h-[76%] w-[30%] translate-x-1/2 -translate-y-1/2 overflow-hidden bg-[var(--surface)] opacity-35 focus-visible:z-20 focus-visible:outline-1 focus-visible:outline-[color:var(--foreground)]"
           onClick={showNext}
-          aria-label={`Nächstes Bild: ${images[nextIndex].alt}`}
+          aria-label={`${t["gallery.next"]}: ${images[nextIndex].alt}`}
         >
           <Image
             src={images[nextIndex].src}
@@ -217,14 +226,14 @@ export function GallerySlideshow({
         <button
           className="absolute left-2 top-1/2 z-20 grid size-10 -translate-y-1/2 place-items-center border border-white/20 bg-black/35 text-[20px] text-white/90 hover:bg-black/60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white max-[650px]:left-1 max-[650px]:size-9"
           onClick={showPrevious}
-          aria-label="Vorheriges Bild"
+          aria-label={t["gallery.previous"]}
         >
           <span aria-hidden="true">←</span>
         </button>
         <button
           className="absolute right-2 top-1/2 z-20 grid size-10 -translate-y-1/2 place-items-center border border-white/20 bg-black/35 text-[20px] text-white/90 hover:bg-black/60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white max-[650px]:right-1 max-[650px]:size-9"
           onClick={showNext}
-          aria-label="Nächstes Bild"
+          aria-label={t["gallery.next"]}
         >
           <span aria-hidden="true">→</span>
         </button>
@@ -261,7 +270,7 @@ export function GallerySlideshow({
               ref={closeButtonRef}
               className="absolute top-5 right-6 z-20 grid size-11 place-items-center border border-white/20 bg-black/25 text-[25px] text-white/90 hover:bg-black/55 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white max-[650px]:top-3 max-[650px]:right-3"
               onClick={() => setLightboxOpen(false)}
-              aria-label="Bildansicht schließen"
+              aria-label={t["gallery.close"]}
             >
               <span aria-hidden="true">×</span>
             </button>
@@ -312,7 +321,7 @@ export function GallerySlideshow({
                 showPrevious();
                 revealLightboxArrows();
               }}
-              aria-label="Vorheriges Bild"
+              aria-label={t["gallery.previous"]}
             >
               ←
             </button>
@@ -326,7 +335,7 @@ export function GallerySlideshow({
                 showNext();
                 revealLightboxArrows();
               }}
-              aria-label="Nächstes Bild"
+              aria-label={t["gallery.next"]}
             >
               →
             </button>
@@ -341,9 +350,7 @@ export function GallerySlideshow({
               {activeProduct && <ArrowLink
                 href={`/produkt/${activeProduct.slug}`}
                 className="gap-2 border-white/25 pb-[5px] text-[11px] opacity-75 max-[650px]:text-[10px]"
-              >
-                Print anfragen
-              </ArrowLink>}
+              >{t["gallery.print"]}</ArrowLink>}
             </div>
           </motion.div>
         )}

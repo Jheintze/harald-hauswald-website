@@ -1,10 +1,15 @@
+"use client";
+
+import { useLocale } from "../../i18n/provider";
+import { localizeNews } from "../../i18n/content";
 import type { NewsEntry } from "../news/news-data";
 import { ArrowLink } from "./arrow-link";
 
 export function NewsList({ entries }: { entries: NewsEntry[] }) {
+  const locale = useLocale();
   return (
     <div className="border-b border-[color:var(--border)]" id="news-list">
-      {entries.map((item, index) => (
+      {entries.map((item) => localizeNews(item, locale)).map((item, index) => (
         <article
           className="grid grid-cols-[44px_minmax(112px,0.55fr)_minmax(0,2.2fr)] items-center gap-[clamp(18px,3vw,46px)] border-b border-[color:var(--border)] py-[25px] last:border-b-0 max-[650px]:grid-cols-[29px_minmax(0,1fr)] max-[650px]:gap-x-[15px] max-[650px]:gap-y-[10px] max-[650px]:py-[22px] max-[650px]:pb-6"
           key={item.title}

@@ -1,5 +1,8 @@
+"use client";
+import { useTranslations } from "../i18n/provider";
+
 import Image from "next/image";
-import Link from "next/link";
+import { LocalizedLink as Link } from "../i18n/provider";
 import type { ReactNode } from "react";
 import { NewsList } from "./components/news-list";
 import { news } from "./news/news-data";
@@ -36,6 +39,7 @@ function ArrowLink({
 }
 
 function NewsSection() {
+  const t = useTranslations();
   return (
     <section
       className="pt-[clamp(92px,12vw,176px)] pb-[clamp(96px,12vw,170px)] max-[650px]:pt-[82px] max-[650px]:pb-[90px]"
@@ -47,13 +51,9 @@ function NewsSection() {
           <h2
             className="mt-[13px] mb-0 ml-[-0.04em] text-[clamp(42px,5.5vw,76px)] leading-[0.95] font-[430] tracking-[-0.075em] max-[650px]:text-[52px]"
             id="news-title"
-          >
-            Aktuelles
-          </h2>
+          >{t["nav.news"]}</h2>
         </div>
-        <ArrowLink href="/news" className="mb-[5px] max-[650px]:gap-3 max-[650px]:text-[11px]">
-          Alle Neuigkeiten
-        </ArrowLink>
+        <ArrowLink href="/news" className="mb-[5px] max-[650px]:gap-3 max-[650px]:text-[11px]">{t["home.allNews"]}</ArrowLink>
       </div>
       <NewsList entries={news.slice(0, 3)} />
     </section>
@@ -61,6 +61,7 @@ function NewsSection() {
 }
 
 function FeaturedBook() {
+  const t = useTranslations();
   return (
     <section
       className="grid min-h-[570px] grid-cols-[minmax(0,1fr)_minmax(250px,0.8fr)_28px] items-center gap-[clamp(34px,8vw,126px)] bg-[var(--surface)] px-[clamp(24px,6.5vw,100px)] py-[clamp(46px,7vw,100px)] max-[900px]:grid-cols-[minmax(0,1fr)_minmax(210px,0.8fr)] max-[900px]:gap-12 max-[650px]:mx-[-20px] max-[650px]:flex max-[650px]:flex-col max-[650px]:items-stretch max-[650px]:gap-[39px] max-[650px]:px-5 max-[650px]:pt-[58px] max-[650px]:pb-[52px]"
@@ -68,25 +69,19 @@ function FeaturedBook() {
       aria-labelledby="book-section-title"
     >
       <div className="max-w-[410px]">
-        <SectionEyebrow>Aus dem Bücherregal</SectionEyebrow>
+        <SectionEyebrow>{t["home.eyebrow"]}</SectionEyebrow>
         <h2
           className="mt-[26px] mb-0 ml-[-0.04em] text-[clamp(39px,5.15vw,68px)] leading-[1.02] font-[430] tracking-[-0.075em] max-[650px]:text-[50px]"
           id="book-section-title"
-        >
-          Fotografie
-          <br />
-          als Zeitzeugin.
-        </h2>
-        <p className="mt-[25px] mb-[29px] max-w-[340px] text-[13px] leading-[1.8] text-[#aaa9a6] max-[650px]:mt-[20px] max-[650px]:mb-6">
-          Bilder halten den Blick auf die Welt offen. Eine Auswahl an Büchern, Editionen und gedruckten Arbeiten.
-        </p>
-        <ArrowLink href="/books">Publikationen entdecken</ArrowLink>
+        >{t["home.title1"]}<br />{t["home.title2"]}</h2>
+        <p className="mt-[25px] mb-[29px] max-w-[340px] text-[13px] leading-[1.8] text-[#aaa9a6] max-[650px]:mt-[20px] max-[650px]:mb-6">{t["home.booksIntro"]}</p>
+        <ArrowLink href="/publications">{t["home.books"]}</ArrowLink>
       </div>
       <figure className="m-0 min-w-0 max-[650px]:w-[min(80%,340px)] max-[650px]:self-center">
         <div className="relative aspect-[0.79] w-full bg-[#090909]">
           <Image
             src="/placeholders/book.jpg"
-            alt="Schwarz-Weiß-Aufnahme einer Vintage-Kamera als Platzhalter für ein Buchcover"
+            alt={t["home.bookAlt"]}
             fill
             sizes="(max-width: 720px) 72vw, 310px"
             className="grayscale object-cover"
@@ -94,16 +89,10 @@ function FeaturedBook() {
         </div>
         <figcaption className="flex items-start justify-between gap-3 pt-[15px]">
           <div>
-            <span className="font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)]">
-              Ausgewählte Publikation
-            </span>
-            <h3 className="mt-[5px] mb-0 text-[14px] font-[450] tracking-[-0.025em]" id="book-title">
-              Berlin, gesehen
-            </h3>
+            <span className="font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)]">{t["home.selected"]}</span>
+            <h3 className="mt-[5px] mb-0 text-[14px] font-[450] tracking-[-0.025em]" id="book-title">{t["home.bookTitle"]}</h3>
           </div>
-          <span className="pt-[14px] text-right font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)]">
-            Ein Fotoband
-          </span>
+          <span className="pt-[14px] text-right font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)]">{t["home.volume"]}</span>
         </figcaption>
       </figure>
       <div
@@ -118,6 +107,7 @@ function FeaturedBook() {
 }
 
 export default function Home() {
+  const t = useTranslations();
   return (
     <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] max-[650px]:px-5" id="top">
       <section
@@ -129,7 +119,7 @@ export default function Home() {
           className="relative flex min-h-[540px] flex-col items-start justify-center py-5 pr-7 pb-[68px] max-[900px]:min-h-[485px] max-[650px]:min-h-0 max-[650px]:px-0 max-[650px]:pt-0 max-[650px]:pb-[34px]"
           id="about"
         >
-          <SectionEyebrow>Fotograf · Berlin</SectionEyebrow>
+          <SectionEyebrow>{t["common.photographer"]}</SectionEyebrow>
           <h1
             className="mt-7 mb-0 ml-[-0.07em] text-[clamp(72px,8.45vw,138px)] leading-[0.83] font-[450] tracking-[-0.095em] max-[900px]:text-[clamp(65px,9vw,92px)] max-[650px]:mt-[21px] max-[650px]:text-[clamp(68px,17vw,108px)] min-[1500px]:text-[138px]"
             id="hero-title"
@@ -138,15 +128,11 @@ export default function Home() {
             <br />
             Hauswald<span className="text-[#92928e]"></span>
           </h1>
-          <p className="mt-[34px] mb-0 max-w-[280px] text-[14px] leading-[1.7] text-[#aaa9a6] max-[650px]:mt-[22px] max-[650px]:text-[13px]">
-            Ein Leben in Bildern. Berlin, seine Menschen und die Augenblicke dazwischen.
-          </p>
+          <p className="mt-[34px] mb-0 max-w-[280px] text-[14px] leading-[1.7] text-[#aaa9a6] max-[650px]:mt-[22px] max-[650px]:text-[13px]">{t["home.intro"]}</p>
           <ArrowLink
             href="/gallery"
             className="mt-[30px] max-[650px]:mt-5"
-          >
-            Galerie entdecken
-          </ArrowLink>
+          >{t["home.explore"]}</ArrowLink>
           {/* <span
             className="absolute bottom-1 left-0 font-mono text-[9px] tracking-[0.06em] text-[color:var(--muted)] max-[650px]:hidden"
             aria-hidden="true"
@@ -157,23 +143,23 @@ export default function Home() {
         <figure className="relative min-h-[520px] min-w-0 self-stretch bg-[var(--surface)] max-[900px]:min-h-[475px] max-[650px]:aspect-[0.82] max-[650px]:min-h-0 max-[650px]:w-full">
           <Image
             src="/placeholders/hero.jpg"
-            alt="Blick zwischen den geschwungenen Fassaden eines monumentalen Gebäudes nach oben"
+            alt={t["home.heroAlt"]}
             fill
             priority
             sizes="(max-width: 720px) 100vw, 62vw"
             className="grayscale object-cover [object-position:center_53%]"
           />
           <figcaption className="absolute inset-x-0 bottom-0 flex justify-between gap-5 bg-[rgb(17_17_17/78%)] px-4 py-[15px] font-mono text-[9px] tracking-[0.02em] text-[#d0d0ce] max-[650px]:p-3 max-[650px]:text-[8px]">
-            <span>Berlin, Blick nach oben</span>
-            <span>Fotografische Studie&nbsp; / &nbsp;01</span>
+            <span>{t["home.caption"]}</span>
+            <span>{t["home.study"]} / 01</span>
           </figcaption>
         </figure>
         <div
           className="absolute right-0 bottom-[23px] flex gap-6 font-mono text-[9px] tracking-[0.035em] text-[color:var(--muted)] max-[650px]:hidden"
           aria-hidden="true"
         >
-          <span>Unabhängiger Fotograf</span>
-          <span>Berlin · Deutschland</span>
+          <span>{t["home.independent"]}</span>
+          <span>{t["common.location"]}</span>
         </div>
       </section>
       <NewsSection />

@@ -22,7 +22,9 @@ export default async function GallerySeriesPage({
   return (
     <GallerySlideshow
       categoryTitle={entry.category.title}
+      categoryTitleEn={entry.category.titleEn}
       seriesTitle={entry.series.title}
+      seriesTitleEn={entry.series.titleEn}
       images={entry.series.images}
     />
   );

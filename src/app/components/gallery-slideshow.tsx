@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { TouchEvent } from "react";
 import { ArrowLink } from "./arrow-link";
 import type { GalleryImage } from "../gallery/gallery-data";
+import { productForImage } from "../shop/products";
 
 type GallerySlideshowProps = {
   categoryTitle: string;
@@ -33,6 +34,7 @@ export function GallerySlideshow({
   const previousIndex = (activeIndex - 1 + count) % count;
   const nextIndex = (activeIndex + 1) % count;
   const activeImage = images[activeIndex];
+  const activeProduct = productForImage(activeImage.src);
   const transition = {
     duration: shouldReduceMotion ? 0 : 0.28,
     ease: "easeOut" as const,
@@ -336,12 +338,12 @@ export function GallerySlideshow({
               >
                 {getCounter(activeIndex, count)}
               </span>
-              <ArrowLink
-                href="/contact"
+              {activeProduct && <ArrowLink
+                href={`/produkt/${activeProduct.slug}`}
                 className="gap-2 border-white/25 pb-[5px] text-[11px] opacity-75 max-[650px]:text-[10px]"
               >
                 Print anfragen
-              </ArrowLink>
+              </ArrowLink>}
             </div>
           </motion.div>
         )}

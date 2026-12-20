@@ -259,7 +259,7 @@ export function BookExperience() {
   <p className="m-0 text-[12px] leading-[1.6] text-[color:var(--muted)]">
    Öffnen Sie das Buch durch Ziehen oder Wischen und blättern Sie durch die ersten Seiten.
   </p>
-  <ArrowLink href="/contact" className="shrink-0 gap-3 text-[11px]">
+    <ArrowLink href="/produkt/kadeo" className="shrink-0 gap-3 text-[11px]">
     Buch bestellen
   </ArrowLink>
 </div>

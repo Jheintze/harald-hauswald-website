@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CartLink } from "./cart-link";
 
 const navigation = [
   { label: "Aktuelles", href: "/news" },
@@ -23,10 +24,13 @@ export function SiteHeader() {
           </Link>
         ))}
       </nav>
-      <div className="flex items-center justify-self-end gap-[9px] font-mono text-[10px] tracking-[0.04em] text-[color:var(--muted)] max-[650px]:col-[2] max-[650px]:row-[1] [&_span[aria-current=page]]:text-[color:var(--foreground)]" aria-label="Sprachauswahl">
+      <div className="flex items-center justify-self-end gap-3 max-[650px]:col-[2] max-[650px]:row-[1]">
+      <div className="flex items-center gap-[9px] font-mono text-[10px] tracking-[0.04em] text-[color:var(--muted)] [&_span[aria-current=page]]:text-[color:var(--foreground)]" aria-label="Sprachauswahl">
         <span aria-current="page">DE</span>
         <span className="text-[#4e4e4d]">/</span>
         <span>EN</span>
+      </div>
+      <CartLink />
       </div>
     </header>
   );

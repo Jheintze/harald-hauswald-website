@@ -1,34 +1,15 @@
 import { galleryCategories, type GalleryImage } from "../gallery/gallery-data";
 import { translations } from "../../i18n/translations";
 import type { Locale } from "../../i18n/config";
+import { printVariants, bookVariants } from "./pricing";
 
-export type PrintVariant = {
-  id: string;
-  format: string;
-  type: "Digital Print" | "Labor Print";
-  price: number;
-  edition: number | null;
-};
-
-export const printVariants: PrintVariant[] = [
-  { id: "30-digital", format: "30 × 40 cm", type: "Digital Print", price: 420, edition: null },
-  { id: "30-labor", format: "30 × 40 cm", type: "Labor Print", price: 630, edition: null },
-  { id: "40-digital", format: "40 × 50 cm", type: "Digital Print", price: 1750, edition: 20 },
-  { id: "40-labor", format: "40 × 50 cm", type: "Labor Print", price: 2100, edition: 20 },
-  { id: "50-digital", format: "50 × 60 cm", type: "Digital Print", price: 2750, edition: 20 },
-  { id: "50-labor", format: "50 × 60 cm", type: "Labor Print", price: 3360, edition: 20 },
-];
-
-export const bookVariants = [
-  { id: "unsigned", label: "Ohne Signatur", price: 39 },
-  { id: "signed", label: "Mit Signatur", price: 49 },
-];
+export type PrintVariant = (typeof printVariants)[number];
 
 type ProductBase = { slug: string; title: string; description: string; titleEn: string; descriptionEn: string; image: GalleryImage };
 export type PrintProduct = ProductBase & { kind: "print" };
 export type BookProduct = ProductBase & { kind: "book" };
 export type Product = PrintProduct | BookProduct;
-export type ProductOption = { id: string; label: string; price: number };
+export type ProductOption = { id: string; label: string; priceCents: number };
 
 // Stable identifiers and editable placeholder copy, keyed by the gallery image path.
 const printMetadata: Record<string, { slug: string; title: string; description: string; titleEn: string; descriptionEn: string }> = {
@@ -78,10 +59,13 @@ export function productForImage(src: string) {
 export function getOptions(product: Product, locale: Locale = "de"): ProductOption[] {
   const t = translations[locale];
   return product.kind === "print"
-    ? printVariants.map((variant) => ({ id: variant.id, label: `${variant.format} · ${variant.type === "Digital Print" ? t["shop.digital"] : t["shop.darkroom"]}${variant.edition ? ", " + t["shop.limited"] : ""}`, price: variant.price }))
+    ? printVariants.map((variant) => ({ id: variant.id, label: `${variant.format} · ${variant.type === "Digital Print" ? t["shop.digital"] : t["shop.darkroom"]}${variant.edition ? ", " + t["shop.limited"] : ""}`, priceCents: variant.priceCents }))
     : bookVariants.map((variant) => ({ ...variant, label: variant.id === "signed" ? t["shop.signed"] : t["shop.unsigned"] }));
 }
 
-export function formatPrice(price: number, locale: Locale = "de") {
-  return new Intl.NumberFormat(locale === "en" ? "en-IE" : "de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(price);
+export function formatPrice(cents: number, locale: Locale = "de") {
+  const digits = cents % 100 === 0 ? 0 : 2;
+  return new Intl.NumberFormat(locale === "en" ? "en-IE" : "de-DE", {
+    style: "currency", currency: "EUR", minimumFractionDigits: digits, maximumFractionDigits: digits,
+  }).format(cents / 100);
 }

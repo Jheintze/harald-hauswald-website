@@ -16,7 +16,7 @@ export default async function ProductPage({ params }: PageProps<"/produkt/[slug]
   const t = translations[locale];
   const product = findProduct(slug);
   if (!product) notFound();
-  const startingPrice = Math.min(...getOptions(product).map((option) => option.price));
+  const startingPrice = Math.min(...getOptions(product).map((option) => option.priceCents));
 
   return (
     <main className="mx-auto grid w-[min(100%,1720px)] grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)] items-start gap-[clamp(36px,7vw,110px)] px-[clamp(22px,5.2vw,88px)] pt-[clamp(40px,6vw,88px)] pb-[clamp(70px,10vw,130px)] max-[800px]:grid-cols-1 max-[650px]:px-5">

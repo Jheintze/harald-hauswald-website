@@ -12,13 +12,13 @@ export function pageMetadata(locale: Locale, path: string, origin: string): Meta
     news: t["nav.news"], gallery: t["nav.gallery"], publications: t["nav.publications"],
     books: t["nav.publications"], about: t["nav.about"], archiv: t["nav.archive"],
     contact: t["nav.contact"], impressum: t["common.imprint"],
-    datenschutz: t["common.privacy"], warenkorb: t["nav.cart"],
+    datenschutz: t["common.privacy"], warenkorb: t["nav.cart"], kasse: t["checkout.title"],
   };
   const descriptions: Record<string, TranslationKey> = {
     news: "meta.news", gallery: "meta.gallery", publications: "meta.publications",
     books: "meta.publications", about: "meta.about", archiv: "meta.archive",
     contact: "meta.contact", impressum: "meta.legal", datenschutz: "meta.legal",
-    produkt: "meta.shop", warenkorb: "meta.shop",
+    produkt: "meta.shop", warenkorb: "meta.shop", kasse: "meta.shop",
   };
   let description = t[descriptions[parts[0]] ?? "meta.description"];
   let title = labels[parts[0]] ?? "";

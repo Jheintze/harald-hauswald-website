@@ -6,16 +6,14 @@ import { LocalizedLink as Link } from "../../i18n/provider";
 import { setCartQuantity, useCart } from "../shop/cart-store";
 import { findProduct, formatPrice, getOptions } from "../shop/products";
 import { ArrowLink } from "./arrow-link";
+import { calculateOrder } from "../shop/order-totals";
+import { OrderTotals } from "./order-totals";
 
 export function CartView() {
   const t = useTranslations();
   const locale = useLocale();
   const { items, count } = useCart();
-  const subtotal = items.reduce((sum, item) => {
-    const product = findProduct(item.productSlug);
-    const option = product && getOptions(product).find((entry) => entry.id === item.optionId);
-    return sum + (option?.price ?? 0) * item.quantity;
-  }, 0);
+  const order = calculateOrder(items);
 
   return (
     <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] pt-[clamp(40px,6vw,88px)] pb-[clamp(70px,10vw,130px)] max-[650px]:px-5">
@@ -50,15 +48,16 @@ export function CartView() {
                         onClick={() => setCartQuantity(item.productSlug, item.optionId, 0)}>{t["cart.remove"]}</button>
                     </div>
                   </div>
-                  <p className="m-0 text-right text-[15px] max-[650px]:col-start-2 max-[650px]:text-left">{formatPrice(option.price * item.quantity, locale)}</p>
+                  <p className="m-0 text-right text-[15px] max-[650px]:col-start-2 max-[650px]:text-left">{formatPrice(option.priceCents * item.quantity, locale)}</p>
                 </article>
               );
             })}
           </div>
           <aside className="border-t border-[color:var(--border)] pt-5">
-            <div className="flex justify-between gap-4 text-[15px]"><span>{t["cart.subtotal"]}</span><span>{formatPrice(subtotal, locale)}</span></div>
-            <p className="mt-4 text-[12px] leading-[1.6] text-[color:var(--muted)]">{t["cart.tax"]}</p>
-            <div className="mt-6"><ArrowLink href="/gallery">{t["cart.continue"]}</ArrowLink></div>
+            <OrderTotals order={order} />
+            <Link href="/kasse" className="mt-6 block bg-[var(--foreground)] px-5 py-3 text-center text-[14px] font-medium text-[color:var(--background)] hover:opacity-85">
+              {t["cart.checkout"]}
+            </Link>
           </aside>
         </div>
       )}

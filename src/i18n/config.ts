@@ -7,6 +7,7 @@ const segments: Record<string, string> = {
   datenschutz: "privacy",
   warenkorb: "cart",
   produkt: "product",
+  kasse: "checkout",
 };
 const reverse = Object.fromEntries(Object.entries(segments).map(([de, en]) => [en, de]));
 

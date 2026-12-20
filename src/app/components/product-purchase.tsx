@@ -28,7 +28,7 @@ export function ProductPurchase({ product }: { product: Product }) {
             {product.kind === "print" ? t["shop.option"] : t["shop.edition"]}
           </label>
           <select id="product-option" className={control} value={optionId} onChange={(event) => { setOptionId(event.target.value); setAdded(false); }}>
-            {options.map((item) => <option key={item.id} value={item.id}>{item.label} · {formatPrice(item.price, locale)}</option>)}
+            {options.map((item) => <option key={item.id} value={item.id}>{item.label} · {formatPrice(item.priceCents, locale)}</option>)}
           </select>
         </div>
         <div className="grid grid-cols-[90px_1fr] items-end gap-4">
@@ -38,7 +38,7 @@ export function ProductPurchase({ product }: { product: Product }) {
               onChange={(event) => { setQuantity(Number(event.target.value)); setAdded(false); }} />
           </div>
           <button type="submit" className="min-h-[46px] bg-[var(--foreground)] px-4 py-3 text-[13px] font-medium text-[color:var(--background)] hover:opacity-85 focus-visible:outline-1 focus-visible:outline-offset-4">
-            {t["shop.add"]} · {formatPrice(option.price * quantity, locale)}
+            {t["shop.add"]} · {formatPrice(option.priceCents * quantity, locale)}
           </button>
         </div>
         <div className="text-[13px] text-[color:var(--muted)]" role="status">

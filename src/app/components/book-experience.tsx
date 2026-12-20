@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import type { PointerEvent } from "react";
-import { ArrowLink } from "./arrow-link";
+import type { PointerEvent, ReactNode } from "react";
 
 type Gesture = {
   pointerId: number;
@@ -59,7 +58,7 @@ function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
 }
 
-export function BookExperience() {
+export function BookExperience({ orderLink }: { orderLink: ReactNode }) {
   const [step, setStep] = useState(0);
   const [gesture, setGesture] = useState<Gesture | null>(null);
   const pointerStart = useRef<Gesture | null>(null);
@@ -259,9 +258,7 @@ export function BookExperience() {
   <p className="m-0 text-[12px] leading-[1.6] text-[color:var(--muted)]">
    Öffnen Sie das Buch durch Ziehen oder Wischen und blättern Sie durch die ersten Seiten.
   </p>
-    <ArrowLink href="/produkt/kadeo" className="shrink-0 gap-3 text-[11px]">
-    Buch bestellen
-  </ArrowLink>
+    {orderLink}
 </div>
     </div>
   );

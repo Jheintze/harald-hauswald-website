@@ -19,7 +19,7 @@ export const printVariants: PrintVariant[] = [
 
 export const bookVariants = [
   { id: "unsigned", label: "Ohne Signatur", price: 39 },
-  { id: "signed", label: "Signiert", price: 49 },
+  { id: "signed", label: "Mit Signatur", price: 49 },
 ];
 
 type ProductBase = { slug: string; title: string; description: string; image: GalleryImage };

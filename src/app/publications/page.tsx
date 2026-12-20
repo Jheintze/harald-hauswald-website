@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowLink } from "../components/arrow-link";
 import { BookExperience } from "../components/book-experience";
 import { books } from "./books-data";
 import { films } from "./films-data";
@@ -56,7 +57,11 @@ export default function BooksPage() {
         className="flex min-w-0 items-center justify-center py-8 max-[850px]:py-0"
         aria-label="Buchcover KaDeO"
       >
-        <BookExperience />
+        <BookExperience orderLink={
+          <ArrowLink href="/produkt/kadeo" className="shrink-0 gap-3 text-[11px]">
+            Buch bestellen
+          </ArrowLink>
+        } />
       </section>
 
       <section

@@ -30,7 +30,7 @@ export default function BooksPage() {
         </div>
 
         <div className="mt-8 flex max-w-[590px] items-baseline justify-between gap-5 border-t border-[color:var(--border)] pt-4">
-          <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[color:var(--muted)]">{t["pub.format"]}</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[color:var(--muted)]">{t["pub.format"]}</span>
           <span className="text-[13px] text-[color:var(--foreground)]">
             280 × 280 mm
           </span>

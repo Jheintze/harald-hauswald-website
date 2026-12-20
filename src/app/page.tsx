@@ -8,7 +8,6 @@ import { NewsList } from "./components/news-list";
 import { news } from "./news/news-data";
 import { publicationCopy } from "./publications/publication-copy";
 
-
 function SectionEyebrow({ children }: { children: ReactNode }) {
   return (
     <p className="m-0 font-mono text-[10px] leading-[1.5] tracking-[0.075em] text-[color:var(--muted)] uppercase">
@@ -32,7 +31,10 @@ function ArrowLink({
       href={href}
     >
       <span>{children}</span>
-      <span className="text-[color:var(--muted)] text-[14px]" aria-hidden="true">
+      <span
+        className="text-[color:var(--muted)] text-[14px]"
+        aria-hidden="true"
+      >
         ↗
       </span>
     </Link>
@@ -52,9 +54,16 @@ function NewsSection() {
           <h2
             className="mt-[13px] mb-0 ml-[-0.04em] text-[clamp(42px,5.5vw,76px)] leading-[0.95] font-[430] tracking-[-0.075em] max-[650px]:text-[52px]"
             id="news-title"
-          >{t["nav.news"]}</h2>
+          >
+            {t["nav.news"]}
+          </h2>
         </div>
-        <ArrowLink href="/news" className="mb-[5px] max-[650px]:gap-3 max-[650px]:text-[11px]">{t["home.allNews"]}</ArrowLink>
+        <ArrowLink
+          href="/news"
+          className="mb-[5px] max-[650px]:gap-3 max-[650px]:text-[11px]"
+        >
+          {t["home.allNews"]}
+        </ArrowLink>
       </div>
       <NewsList entries={news.slice(0, 3)} />
     </section>
@@ -75,14 +84,20 @@ function FeaturedBook() {
         <h2
           className="mt-[26px] mb-0 ml-[-0.04em] text-[clamp(39px,5.15vw,68px)] leading-[1.02] font-[430] tracking-[-0.075em] max-[650px]:text-[50px]"
           id="book-section-title"
-        >KaDeO</h2>
-        <p className="mt-[25px] mb-[29px] max-w-[340px] text-[13px] leading-[1.8] text-[#aaa9a6] max-[650px]:mt-[20px] max-[650px]:mb-6">
-          {t["pub.subtitle"]}<br />{publicationCopy[locale].first}
+        >
+          KaDeO
+        </h2>
+        <p className="mt-4 mb-0 text-[clamp(18px,2vw,23px)] leading-[1.35] tracking-[-0.04em] text-[color:var(--foreground)]">
+          {t["pub.subtitle"]}
+        </p>
+
+        <p className="mt-5 mb-[29px] max-w-[340px] text-[13px] leading-[1.8] text-[#aaa9a6] max-[650px]:mt-4 max-[650px]:mb-6">
+          {publicationCopy[locale].first}
         </p>
         <ArrowLink href="/produkt/kadeo">{t["pub.order"]}</ArrowLink>
       </div>
       <figure className="m-0 min-w-0 max-[650px]:w-[min(80%,340px)] max-[650px]:self-center">
-        <div className="relative aspect-[0.79] w-full bg-[#090909]">
+        <div className="relative aspect-square w-full">
           <Image
             src="/kadeo.jpeg"
             alt={t["pub.coverAlt"]}
@@ -91,15 +106,14 @@ function FeaturedBook() {
             className="object-contain"
           />
         </div>
-        <figcaption className="flex items-start justify-between gap-3 pt-[15px]">
-          <div>
-            <span className="font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)]">{t["pub.format"]}</span>
-            <h3 className="mt-[5px] mb-0 text-[14px] font-[450] tracking-[-0.025em]" id="book-title">280 × 280 mm</h3>
-          </div>
-          <span className="pt-[14px] text-right font-mono text-[9px] leading-[1.5] tracking-[0.035em] text-[color:var(--muted)]">
-            {t["shop.unsigned"]} · 39 €<br />{t["shop.signed"]} · 49 €
+        <div className="flex items-baseline justify-between gap-5 pt-[15px]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[color:var(--muted)]">
+            {t["pub.format"]}
           </span>
-        </figcaption>
+          <span className="text-[13px] text-[color:var(--foreground)]">
+            280 × 280 mm
+          </span>
+        </div>
       </figure>
       <div
         className="flex flex-col items-end justify-between self-stretch py-[3px] font-mono text-[9px] tracking-[0.04em] text-[color:var(--muted)] [writing-mode:vertical-rl] max-[900px]:hidden"
@@ -115,7 +129,10 @@ function FeaturedBook() {
 export default function Home() {
   const t = useTranslations();
   return (
-    <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] max-[650px]:px-5" id="top">
+    <main
+      className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] max-[650px]:px-5"
+      id="top"
+    >
       <section
         className="relative grid min-h-[min(760px,calc(100svh-104px))] grid-cols-[minmax(0,0.84fr)_minmax(0,1.16fr)] items-stretch border-b border-[color:var(--border)] pt-[clamp(42px,6.4vw,100px)] pb-[74px] max-[900px]:min-h-[620px] max-[900px]:grid-cols-[0.88fr_1.12fr] max-[900px]:pt-[54px] max-[650px]:flex max-[650px]:flex-col max-[650px]:pt-[42px] max-[650px]:pb-14"
         id="works"
@@ -134,11 +151,12 @@ export default function Home() {
             <br />
             Hauswald<span className="text-[#92928e]"></span>
           </h1>
-          <p className="mt-[34px] mb-0 max-w-[280px] text-[14px] leading-[1.7] text-[#aaa9a6] max-[650px]:mt-[22px] max-[650px]:text-[13px]">{t["home.intro"]}</p>
-          <ArrowLink
-            href="/gallery"
-            className="mt-[30px] max-[650px]:mt-5"
-          >{t["home.explore"]}</ArrowLink>
+          <p className="mt-[34px] mb-0 max-w-[280px] text-[14px] leading-[1.7] text-[#aaa9a6] max-[650px]:mt-[22px] max-[650px]:text-[13px]">
+            {t["home.intro"]}
+          </p>
+          <ArrowLink href="/gallery" className="mt-[30px] max-[650px]:mt-5">
+            {t["home.explore"]}
+          </ArrowLink>
           {/* <span
             className="absolute bottom-1 left-0 font-mono text-[9px] tracking-[0.06em] text-[color:var(--muted)] max-[650px]:hidden"
             aria-hidden="true"

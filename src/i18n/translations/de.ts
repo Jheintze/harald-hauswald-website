@@ -1,4 +1,6 @@
 export const de = {
+  "legal.backToTop": "Nach oben",
+  "legal.privacyTitle": "Datenschutzerklärung",
   "checkout.paymentHeading": "Zahlungsart",
   "checkout.pay": "Jetzt bezahlen",
   "cart.shipping": "Versandkosten",

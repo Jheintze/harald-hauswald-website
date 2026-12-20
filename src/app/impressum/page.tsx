@@ -1,14 +1,5 @@
-"use client";
-import { useTranslations } from "../../i18n/provider";
-
-import { PagePlaceholder } from "../components/page-placeholder";
+import { LegalPage } from "../components/legal-page";
 
 export default function ImpressumPage() {
-  const t = useTranslations();
-  return (
-    <PagePlaceholder
-      title={t["common.imprint"]}
-      description={t["legal.imprintText"]}
-    />
-  );
+  return <LegalPage kind="imprint" />;
 }

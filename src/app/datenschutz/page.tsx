@@ -1,14 +1,5 @@
-"use client";
-import { useTranslations } from "../../i18n/provider";
-
-import { PagePlaceholder } from "../components/page-placeholder";
+import { LegalPage } from "../components/legal-page";
 
 export default function DatenschutzPage() {
-  const t = useTranslations();
-  return (
-    <PagePlaceholder
-      title={t["common.privacy"]}
-      description={t["legal.privacyText"]}
-    />
-  );
+  return <LegalPage kind="privacy" />;
 }

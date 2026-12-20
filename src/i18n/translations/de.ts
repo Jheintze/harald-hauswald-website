@@ -1,4 +1,6 @@
 export const de = {
+  "checkout.paymentHeading": "Zahlungsart",
+  "checkout.pay": "Jetzt bezahlen",
   "cart.shipping": "Versandkosten",
   "cart.total": "Gesamtbetrag",
   "cart.checkout": "Zur Kasse",

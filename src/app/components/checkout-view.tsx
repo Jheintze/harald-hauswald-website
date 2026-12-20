@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { LocalizedLink, useLocale, useTranslations } from "../../i18n/provider";
 import { useCart } from "../shop/cart-store";
 import { calculateOrder } from "../shop/order-totals";
@@ -19,23 +19,31 @@ export function CheckoutView() {
   const { items } = useCart();
   const order = calculateOrder(items);
   const [details, setDetails] = useState<DeliveryDetails>(emptyDetails);
-  const [reviewed, setReviewed] = useState(false);
+  const [touched, setTouched] = useState<Partial<Record<keyof DeliveryDetails, boolean>>>({});
   const fieldClass = "mt-2 w-full border border-[color:var(--border)] bg-[var(--surface)] px-3 py-3 text-[14px] text-[color:var(--foreground)] focus-visible:outline-1 focus-visible:outline-[color:var(--foreground)]";
-  const fields = (names: (keyof DeliveryDetails)[]) => names.map((name) => (
+  function errorFor(name: keyof DeliveryDetails) {
+    const value = details[name].trim();
+    if (!value) return t["checkout.required"];
+    if (name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return t["checkout.invalidEmail"];
+    if (name === "postcode" && !/^[0-9]{5}$/.test(value)) return t["checkout.invalidPostcode"];
+    return "";
+  }
+  const fields = (names: (keyof DeliveryDetails)[]) => names.map((name) => {
+    const error = touched[name] ? errorFor(name) : "";
+    return (
     <label key={name} className="block text-[13px] text-[color:var(--muted)]">
       {t[`checkout.${name}`]}
       <input name={name} className={fieldClass} required type={name === "email" ? "email" : "text"}
         autoComplete={{ first: "given-name", last: "family-name", email: "email", street: "street-address", postcode: "postal-code", city: "address-level2" }[name]}
         inputMode={name === "postcode" ? "numeric" : undefined}
         pattern={name === "postcode" ? "[0-9]{5}" : undefined}
+        aria-invalid={Boolean(error)} aria-describedby={error ? `checkout-error-${name}` : undefined}
+        onBlur={() => setTouched((current) => ({ ...current, [name]: true }))}
         value={details[name]} onChange={(event) => setDetails({ ...details, [name]: event.target.value })} />
+      {error && <span id={`checkout-error-${name}`} className="mt-1 block text-[12px] text-red-400">{error}</span>}
     </label>
-  ));
-
-  function review(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setReviewed(true);
-  }
+    );
+  });
 
   return (
     <main className="mx-auto w-[min(100%,1720px)] px-[clamp(22px,5.2vw,88px)] pt-[clamp(40px,6vw,88px)] pb-[clamp(70px,10vw,130px)] max-[650px]:px-5">
@@ -44,24 +52,7 @@ export function CheckoutView() {
       {!order.lines.length ? <p className="mt-8 text-[15px] text-[color:var(--muted)]">{t["cart.empty"]}</p> : (
         <div className="mt-9 grid grid-cols-[minmax(0,1fr)_minmax(300px,0.75fr)] items-start gap-[clamp(36px,7vw,110px)] max-[850px]:grid-cols-1">
           <section className="border-t border-[color:var(--border)] pt-6">
-            {reviewed ? (
-              <>
-                <h2 className="text-[22px] font-[430]">{t["checkout.reviewTitle"]}</h2>
-                <p className="mt-4 whitespace-pre-line text-[15px] leading-[1.8] text-[#aaa9a6]">
-                  {[details.first + " " + details.last, details.email, details.street, details.postcode + " " + details.city, t["checkout.germany"]].join("\n")}
-                </p>
-                <button type="button" onClick={() => setReviewed(false)} className="mt-4 text-[13px] underline underline-offset-4">{t["checkout.edit"]}</button>
-                <div className="mt-8 border-t border-[color:var(--border)] pt-5">
-                  <button type="button" disabled className="bg-[var(--surface)] px-5 py-3 text-[14px] text-[color:var(--muted)]">{t["checkout.payment"]}</button>
-                  <p role="status" className="mt-3 text-[13px] text-[color:var(--muted)]">{t["checkout.unavailable"]}</p>
-                </div>
-              </>
-            ) : (
-              <form onSubmit={review} className="space-y-8" onInvalid={(event) => {
-                const field = event.target as HTMLInputElement;
-                field.setCustomValidity(field.validity.typeMismatch ? t["checkout.invalidEmail"] :
-                  field.validity.patternMismatch ? t["checkout.invalidPostcode"] : t["checkout.required"]);
-              }} onInput={(event) => (event.target as HTMLInputElement).setCustomValidity("")}>
+              <form noValidate onSubmit={(event) => event.preventDefault()} className="space-y-8">
                 <fieldset className="space-y-4">
                   <legend className="mb-4 text-[22px] font-[430]">{t["checkout.customer"]}</legend>
                   <div className="grid grid-cols-2 gap-4 max-[500px]:grid-cols-1">{fields(["first", "last"])}</div>
@@ -76,9 +67,12 @@ export function CheckoutView() {
                     <input className={fieldClass} value={t["checkout.germany"]} readOnly autoComplete="country-name" />
                   </label>
                 </fieldset>
-                <button type="submit" className="bg-[var(--foreground)] px-5 py-3 text-[14px] font-medium text-[color:var(--background)]">{t["checkout.review"]}</button>
+                <section className="space-y-4 border-t border-[color:var(--border)] pt-5">
+                  <h2 className="text-[22px] font-[430]">{t["checkout.paymentHeading"]}</h2>
+                  <p role="status" className="text-[13px] text-[color:var(--muted)]">{t["checkout.unavailable"]}</p>
+                  <button type="button" disabled className="w-full bg-[var(--surface)] px-5 py-3 text-[14px] font-medium text-[color:var(--muted)]">{t["checkout.pay"]}</button>
+                </section>
               </form>
-            )}
           </section>
           <aside className="border-t border-[color:var(--border)] pt-6 min-[851px]:sticky min-[851px]:top-6">
             <h2 className="mb-5 text-[22px] font-[430]">{t["checkout.summary"]}</h2>

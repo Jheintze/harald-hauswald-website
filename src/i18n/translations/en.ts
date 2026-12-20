@@ -1,6 +1,8 @@
 import type { de } from "./de";
 
 export const en: Record<keyof typeof de, string> = {
+  "checkout.paymentHeading": "Payment method",
+  "checkout.pay": "Pay now",
   "checkout.reviewTitle": "Review delivery details",
   "cart.shipping": "Shipping",
   "cart.total": "Total",

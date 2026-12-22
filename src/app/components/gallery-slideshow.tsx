@@ -223,7 +223,6 @@ export function GallerySlideshow({
         <button
           ref={openerRef}
           className="relative z-10 h-[82%] w-[min(61.5%,460px)] cursor-grab overflow-hidden bg-[var(--surface)] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--foreground)] active:cursor-grabbing max-[650px]:h-[78%] max-[650px]:w-[min(82%,380px)]"
-          onDragStart={(event) => event.preventDefault()}
           onPointerDown={handleMouseDragStart}
           onPointerUp={handleMouseDragEnd}
           onPointerCancel={handleMouseDragCancel}
@@ -317,7 +316,7 @@ export function GallerySlideshow({
 
             <div
               className="absolute inset-x-[72px] top-[58px] bottom-[70px] touch-pan-y max-[650px]:inset-x-3 max-[650px]:top-[52px] max-[650px]:bottom-[76px]"
-              onDragStart={(event) => event.preventDefault()}
+              
               onPointerDown={handleMouseDragStart}
               onPointerUp={(event) => {
                 handleMouseDragEnd(event);

@@ -1,11 +1,10 @@
 "use client";
 import { useLocale, useTranslations } from "../../i18n/provider";
 import { galleryImage } from "../../i18n/content";
-
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { TouchEvent } from "react";
+import type { TouchEvent, PointerEvent } from "react";
 import { ArrowLink } from "./arrow-link";
 import type { GalleryImage } from "../gallery/gallery-data";
 import { productForImage } from "../shop/products";
@@ -38,6 +37,8 @@ export function GallerySlideshow({
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const shouldReduceMotion = Boolean(useReducedMotion());
   const touchStartX = useRef<number | null>(null);
+  const mouseDragStartX = useRef<number | null>(null);
+  const suppressNextClick = useRef(false);
   const openerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -104,6 +105,31 @@ export function GallerySlideshow({
     else showPrevious();
   };
 
+  const handleMouseDragStart = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+
+    mouseDragStartX.current = event.clientX;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handleMouseDragEnd = (event: PointerEvent<HTMLElement>) => {
+    if (mouseDragStartX.current === null) return;
+
+    const delta = mouseDragStartX.current - event.clientX;
+    mouseDragStartX.current = null;
+
+    if (Math.abs(delta) < 50) return;
+
+    suppressNextClick.current = true;
+
+    if (delta > 0) showNext();
+    else showPrevious();
+  };
+
+  const handleMouseDragCancel = () => {
+    mouseDragStartX.current = null;
+  };
+
   useEffect(() => {
     if (!lightboxOpen) return;
 
@@ -167,7 +193,9 @@ export function GallerySlideshow({
         <ArrowLink
           href="/gallery"
           className="gap-3 text-[11px] max-[650px]:text-[10px]"
-        >{t["common.backGallery"]}</ArrowLink>
+        >
+          {t["common.backGallery"]}
+        </ArrowLink>
       </div>
 
       <section
@@ -194,8 +222,18 @@ export function GallerySlideshow({
         </button>
         <button
           ref={openerRef}
-          className="relative z-10 h-[82%] w-[min(61.5%,460px)] cursor-zoom-in overflow-hidden bg-[var(--surface)] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--foreground)] max-[650px]:h-[78%] max-[650px]:w-[min(82%,380px)]"
-          onClick={(event) => openLightbox(event.currentTarget)}
+          className="relative z-10 h-[82%] w-[min(61.5%,460px)] cursor-grab overflow-hidden bg-[var(--surface)] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--foreground)] active:cursor-grabbing max-[650px]:h-[78%] max-[650px]:w-[min(82%,380px)]"
+          onPointerDown={handleMouseDragStart}
+          onPointerUp={handleMouseDragEnd}
+          onPointerCancel={handleMouseDragCancel}
+          onClick={(event) => {
+            if (suppressNextClick.current) {
+              suppressNextClick.current = false;
+              return;
+            }
+
+            openLightbox(event.currentTarget);
+          }}
           aria-label={`${t["gallery.enlarge"]}: ${activeImage.alt}`}
           aria-haspopup="dialog"
         >
@@ -276,7 +314,13 @@ export function GallerySlideshow({
             </button>
 
             <div
-              className="absolute inset-x-[72px] top-[58px] bottom-[70px] touch-pan-y max-[650px]:inset-x-3 max-[650px]:top-[52px] max-[650px]:bottom-[76px]"
+              className="absolute inset-x-[72px] top-[58px] bottom-[70px] touch-pan-y cursor-grab active:cursor-grabbing max-[650px]:inset-x-3 max-[650px]:top-[52px] max-[650px]:bottom-[76px]"
+              onPointerDown={handleMouseDragStart}
+              onPointerUp={(event) => {
+                handleMouseDragEnd(event);
+                revealLightboxArrows();
+              }}
+              onPointerCancel={handleMouseDragCancel}
               onTouchStart={(event) => {
                 revealLightboxArrows();
                 handleTouchStart(event);
@@ -347,10 +391,14 @@ export function GallerySlideshow({
               >
                 {getCounter(activeIndex, count)}
               </span>
-              {activeProduct && <ArrowLink
-                href={`/produkt/${activeProduct.slug}`}
-                className="gap-2 border-white/25 pb-[5px] text-[11px] opacity-75 max-[650px]:text-[10px]"
-              >{t["gallery.print"]}</ArrowLink>}
+              {activeProduct && (
+                <ArrowLink
+                  href={`/produkt/${activeProduct.slug}`}
+                  className="gap-2 border-white/25 pb-[5px] text-[11px] opacity-75 max-[650px]:text-[10px]"
+                >
+                  {t["gallery.print"]}
+                </ArrowLink>
+              )}
             </div>
           </motion.div>
         )}
